@@ -106,6 +106,14 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 **A review gate stays closed when no independent reviewer can run.** An agent limit, subagent dispatch turned off, or a skills-only install can leave a required review with no reviewer. Keep the results of reviewers already dispatched. As the one exception to fresh subagents, reuse a finished reviewer only through the runtime's own follow-up action, only if it did not write the change, and only with the full current brief and head revision. A reused reviewer counts once. Never count your own review, passing tests, or CI as the independent verdict. Record `BLOCKED: independent review` in the todolist, keep merge-ready and shipping closed, and report which reviewers ran and which are missing. Work that doesn't depend on the review continues. A fan-out skill run only to explore may fall back to one labelled sequential pass.
 
+### Test runner
+
+For a code playbook's post-change checks, dispatch a fresh test runner who did not write the change. Reuse the playbook's independent verifier if it already assigns these checks. Resolve the `swarm workers` model as above and use the runtime's dispatch and wait tools.
+
+Give the runner the absolute checkout path, the revision to verify, the affected behavior, and any required checks. Run in a checkout that no writer still holds. The runner follows the repo's test instructions, runs the relevant checks on the required surface, and leaves the implementation, tests, and baselines untouched. Wait for the report before calling the change verified.
+
+Have the runner report the revision tested, each exact command and its exit status, the relevant output, and the reason for any check they could not run. Include those results in your verification summary. Have a runner rerun affected checks after a fix. If dispatch is unavailable or the operator forbids it, run the checks locally and report that verification was local.
+
 ## Writing the reply
 
 Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Keep every item the playbook's reply names, each rendered as prose, with no section headers.

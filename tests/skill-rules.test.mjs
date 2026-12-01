@@ -194,6 +194,21 @@ const rules = [
     phrase: "Record `BLOCKED: independent review` in the todolist",
   },
   {
+    source: "independent test execution",
+    file: "pstack-begin/SKILL.md",
+    phrase: "dispatch a fresh test runner who did not write the change",
+  },
+  {
+    source: "the verification model convention",
+    file: "pstack-begin/SKILL.md",
+    phrase: "Resolve the `swarm workers` model as above",
+  },
+  {
+    source: "reproducible test results",
+    file: "pstack-begin/SKILL.md",
+    phrase: "the revision tested, each exact command and its exit status, the relevant output",
+  },
+  {
     source: "backnotprop/pstack#14 an outside rule nobody can check is held, not deleted",
     file: "pstack-begin/references/agents/comment-sicko.md",
     phrase: "the comment stays put as a `HOLD`, the one case where doubt is not meat",
@@ -232,6 +247,15 @@ describe("port-local skill rules", () => {
       expect(readFileSync(join(skillsDir, file), "utf8")).toContain(phrase);
     });
   }
+
+  test.each([
+    ["feature", "5. Verify on the matching surface."],
+    ["bug-fix", "4. Verify on the same surface."],
+  ])("%s routes its post-change verification step to the test runner", (playbook, verificationStep) => {
+    const text = readFileSync(join(skillsDir, "pstack-begin/playbooks", `${playbook}.md`), "utf8");
+    const step = text.split("\n").find((line) => line.startsWith(verificationStep));
+    expect(step).toContain("[test runner](../SKILL.md#test-runner)");
+  });
 
   test("#548 the Codex spawn schema check comes before the session effort lookup", () => {
     const text = readFileSync(join(skillsDir, "pstack-begin/references/codex-tools.md"), "utf8");
