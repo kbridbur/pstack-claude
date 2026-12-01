@@ -92,6 +92,10 @@ To disable routing on runtimes that support the session hook setting, run `setup
 
 Skills-only installs and other runtimes do not include these integrations. Request `poteto-mode` explicitly, or add a standing instruction to the runtime's instruction file.
 
+### Herdr workers
+
+Start Codex or Claude Code in a Herdr pane and run a delegating pstack workflow such as `swarm`. pstack opens a visible pane for each worker and keeps focus in your pane. Workers default to the runtime you started. Name Codex or Claude Code in your request to assign a worker to the other runtime. Both CLIs must be installed and signed in to use both kinds of worker. Outside Herdr, pstack uses native agent tools. [Herdr worker commands and smoke check](../plugins/pstack/skills/poteto-mode/references/herdr-workers.md)
+
 ### Shared skills installation
 
 Use this path for Prime Agent, Gemini CLI, DeepSeek Harness, or a skills-only Codex installation. Run `npx open-pstack --only skills`, which links each skill into `~/.agents/skills/` from the copy [open-pstack](#install-with-open-pstack) stages. Or run the script under [Other harnesses](../README.md#other-harnesses) in the README, which clones the repository and links its skills from the clone.

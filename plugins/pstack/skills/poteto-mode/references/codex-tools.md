@@ -4,6 +4,8 @@ pstack skills are written in Claude Code tool language (the `Skill` tool, the `A
 
 ## Tool actions
 
+If `HERDR_ENV=1`, follow [Herdr workers](herdr-workers.md) for dispatch and agent lifecycle. The native Codex agent tools below apply outside Herdr.
+
 | pstack / Claude action | Codex equivalent |
 |------------------------|------------------|
 | Read a file | `shell` (`cat`, `head`, `tail`) |

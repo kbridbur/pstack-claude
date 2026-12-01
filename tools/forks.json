@@ -32,7 +32,7 @@
     },
     "plugins/pstack/skills/no-comments/SKILL.md": {
       "kind": "policy",
-      "why": "Treats a HOLD that names its dependency, platform, vendor, or protocol rule and where to check it as settled for the run, restores as a HOLD any kill of such a comment without a refuting page or file, and limits a second rejected report's failure to that report's findings so the accepted work still lands. Sets comment-sicko's model from the no-comments reviewer line in pstack-models.md.",
+      "why": "Treats a HOLD that names its dependency, platform, vendor, or protocol rule and where to check it as settled for the run, restores as a HOLD any kill of such a comment without a refuting page or file, and limits a second rejected report's failure to that report's findings so the accepted work still lands. Sets comment-sicko's model from the no-comments reviewer line in pstack-models.md. Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
       "since": "0.9.106",
       "upstream": "not-proposed"
     },
@@ -44,13 +44,13 @@
     },
     "plugins/pstack/skills/poteto-mode/SKILL.md": {
       "kind": "policy",
-      "why": "Adds the Platform Adaptation section, whose runtime sentence the generator stamps from RUNTIMES, with its task-tool and todo.md fallback (per task slug when sessions share a checkout, and beside the desktop app's short update_plan list), keeps a skipped playbook step in the todolist as a skip line, the deploy-platform and defect-severity triggers, the focused-fix exception to the architect trigger, the port's principle summaries, the project playbooks paragraph, and the closed-review-gate rule that the Codex and Pi mappings point to, and it uses the namespaced pstack:poteto-agent name, requires stopping an abandoned agent before replacing it, renders every reply item as prose, layers technical-writing on top of unslop, points the bot-review trigger at the triage rubric, and lets a level above xhigh that the sheet sets for a role stand, since the port's setup offers max where upstream's budget step capped at xhigh.",
+      "why": "Adds the Platform Adaptation section, whose runtime sentence the generator stamps from RUNTIMES, with its task-tool and todo.md fallback (per task slug when sessions share a checkout, and beside the desktop app's short update_plan list), keeps a skipped playbook step in the todolist as a skip line, the deploy-platform and defect-severity triggers, the focused-fix exception to the architect trigger, the port's principle summaries, the project playbooks paragraph, and the closed-review-gate rule that the Codex and Pi mappings point to, and it uses the namespaced pstack:poteto-agent name, requires stopping an abandoned agent before replacing it, renders every reply item as prose, layers technical-writing on top of unslop, points the bot-review trigger at the triage rubric, and lets a level above xhigh that the sheet sets for a role stand, since the port's setup offers max where upstream's budget step capped at xhigh. Routes Codex and Claude Code agent dispatch and lifecycle through Herdr when the parent is in a Herdr pane.",
       "since": "0.9.2",
       "upstream": "not-proposed"
     },
     "plugins/pstack/skills/poteto-mode/playbooks/autopilot-full.md": {
       "kind": "policy",
-      "why": "Owners stop at merge-ready and the operator clicks every merge, with the patch-id rule governing re-verification if trunk moves first, instead of each owner merging after a clean verdict, and the root writes the program objective into the store's notes.md on the go and re-reads it each tick, arms the tick as a dynamic-mode /loop, states the program's size before the first owner starts and waits for the operator's go above three owners, scopes review lanes to what the diff breaks, and stops a PR at two fix-forwards.",
+      "why": "Owners stop at merge-ready and the operator clicks every merge, with the patch-id rule governing re-verification if trunk moves first, instead of each owner merging after a clean verdict, and the root writes the program objective into the store's notes.md on the go and re-reads it each tick, arms the tick as a dynamic-mode /loop, states the program's size before the first owner starts and waits for the operator's go above three owners, scopes review lanes to what the diff breaks, and stops a PR at two fix-forwards. Reads Herdr worker state directly from Herdr and uses the existing store for recovery pointers.",
       "since": "0.9.39",
       "upstream": "not-proposed"
     },
@@ -206,7 +206,7 @@
     },
     "plugins/pstack/skills/recall/SKILL.md": {
       "kind": "policy",
-      "why": "Sweeps the locations the project's standing rules name before reporting anything as never recorded and applies the human-rulings epistemics, on top of Claude Code's transcript path.",
+      "why": "Sweeps the locations the project's standing rules name before reporting anything as never recorded and applies the human-rulings epistemics, on top of Claude Code's transcript path. Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
       "since": "0.9.2",
       "upstream": "not-proposed"
     },
@@ -224,7 +224,7 @@
     },
     "plugins/pstack/skills/show-me-your-work/SKILL.md": {
       "kind": "policy",
-      "why": "Documents that log.sh also neutralizes a cell opening with a double quote.",
+      "why": "Documents that log.sh also neutralizes a cell opening with a double quote. Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
       "since": "0.9.41",
       "upstream": "not-proposed"
     },
@@ -329,6 +329,54 @@
       "why": "Requires quoting the failure content, not the assertion line, as evidence that the new test fails for the intended reason.",
       "since": "0.9.21",
       "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/arena/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/automate-me/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/figure-it-out/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/how/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/interrogate/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/maintain-verification-skill/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/swarm/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/teach/SKILL.md": {
+      "kind": "port-feature",
+      "why": "Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
+      "since": "0.9.162",
+      "upstream": "not-proposed"
     }
   },
   "cursor-team-kit": {
@@ -354,7 +402,7 @@
     },
     "plugins/pstack/skills/thermos/SKILL.md": {
       "kind": "port-feature",
-      "why": "Sets both reviewers' model from the thermos reviewers line in pstack-models.md, so the override sheet reaches them.",
+      "why": "Sets both reviewers' model from the thermos reviewers line in pstack-models.md, so the override sheet reaches them. Uses the shared Herdr worker procedure when a standalone Claude Code invocation dispatches an agent in Herdr.",
       "since": "0.9.115",
       "upstream": "not-proposed"
     }
