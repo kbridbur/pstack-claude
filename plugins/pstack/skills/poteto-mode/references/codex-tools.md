@@ -57,6 +57,10 @@ poteto-mode's Subagents section sets Claude-specific defaults (`subagent_type: "
 - Codex `spawn_agent` has no Claude `isolation: "worktree"` argument. For each writer, create a separate worktree from the intended base (use `git worktree add -b <delegate-branch> <path> <base-sha>`), verify the worktree's HEAD, and include its absolute path in the brief. Direct the delegate to use that directory for its edits and commands. Separate branches in one checkout still share the files and index.
 - Keep the rest of the policy unchanged. Pass file pointers not inlined context, give each writing worker its own worktree or exclusive output directory, review every subagent's diff yourself.
 
+## Fork Codex defaults
+
+Before selecting a Codex worker model, read this fork's [Codex model defaults](codex-models.md). A matching role in `~/.codex/pstack-models.md` takes precedence. For roles without an `@` level, a user `default effort` takes precedence over the fork default. Apply these values to Herdr workers too.
+
 ## Model names
 
 Skills name Claude defaults (a single-role default for code/prose/judgment, a worker model for feature and refactoring code, plus a diverse-model panel for diverse-model panels; each model-consuming skill lists its own in a Models section). These slugs do not resolve on Codex. Substitute your configured Codex models:

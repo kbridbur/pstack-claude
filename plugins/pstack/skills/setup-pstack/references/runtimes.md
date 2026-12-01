@@ -25,6 +25,7 @@ Every runtime uses its row above in place of the Claude Code paths and step 7's 
 
 ## Codex
 
+- **Step 2 (load current state).** When the user sheet does not exist, start from this fork's [Codex model defaults](../../poteto-mode/references/codex-models.md). A user sheet can override individual roles and the default effort.
 - **Step 3 (map and confirm).** `session` effort requires the current thread's active-turn metadata, which some hosts do not expose. The platform mapping's helper reads it; when it is unavailable, an explicit effort choice is required before dispatching. Offer a fixed default level for those hosts instead of promising automatic inheritance.
 - **Step 4 (session hook).** The plugin's `SessionStart` hook injects the mandate as on Claude Code, after the user trusts plugin hooks through `/hooks`.
 - **Step 5 (validate).** The effort levels are the `reasoning_effort` values your Codex models accept.
