@@ -5,15 +5,15 @@ description: "Use for \"how does X work\", code walkthroughs before changing som
 
 # How
 
-On Codex, read the [platform mapping](../poteto-mode/references/codex-tools.md), including its per-skill notes, before following this skill.
+On Codex, read the [platform mapping](../pstack-begin/references/codex-tools.md), including its per-skill notes, before following this skill.
 
-On GitHub Copilot, read the [platform mapping](../poteto-mode/references/copilot-tools.md), including its per-skill notes, before following this skill.
+On GitHub Copilot, read the [platform mapping](../pstack-begin/references/copilot-tools.md), including its per-skill notes, before following this skill.
 
-On Muse, read the [platform mapping](../poteto-mode/references/muse-tools.md), including its per-skill notes, before following this skill.
+On Muse, read the [platform mapping](../pstack-begin/references/muse-tools.md), including its per-skill notes, before following this skill.
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../pstack-begin/references/agy-tools.md), including its per-skill notes, before following this skill.
 
-On Claude Code in Herdr, follow [Herdr workers](../poteto-mode/references/herdr-workers.md) for agent dispatch.
+On Claude Code in Herdr, follow [Herdr workers](../pstack-begin/references/herdr-workers.md) for agent dispatch.
 
 Explore the codebase to answer "how does X work?" questions.
 

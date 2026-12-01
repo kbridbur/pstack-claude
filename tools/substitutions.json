@@ -507,11 +507,11 @@
     },
     {
       "token": "`verify` skill (UIs)",
-      "hint": "use the driver policy in poteto-mode/SKILL.md Non-negotiables"
+      "hint": "use the driver policy in pstack-begin/SKILL.md Non-negotiables"
     },
     {
       "token": "`verify` for UIs",
-      "hint": "use the driver policy in poteto-mode/SKILL.md Non-negotiables"
+      "hint": "use the driver policy in pstack-begin/SKILL.md Non-negotiables"
     },
     {
       "token": "/visualize",
@@ -519,11 +519,11 @@
     },
     {
       "token": "control-cli",
-      "hint": "use the driver policy in poteto-mode/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
+      "hint": "use the driver policy in pstack-begin/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
     },
     {
       "token": "control-ui",
-      "hint": "use the driver policy in poteto-mode/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
+      "hint": "use the driver policy in pstack-begin/SKILL.md Non-negotiables; rewrite the sentence, don't token-swap"
     },
     {
       "token": "AskQuestion",

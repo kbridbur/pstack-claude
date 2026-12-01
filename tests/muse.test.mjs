@@ -63,10 +63,10 @@ describe("Muse manifest", () => {
     const stale = structuredClone(manifest);
     stale.capabilities.skills = [];
     stale.capabilities.hooks = [];
-    const stamped = JSON.parse(stampMuseManifest(JSON.stringify(stale), { skills: ["how", "poteto-mode"] }));
+    const stamped = JSON.parse(stampMuseManifest(JSON.stringify(stale), { skills: ["how", "pstack-begin"] }));
     expect(stamped.capabilities.skills).toEqual([
       { id: "how", path: "skills/how/SKILL.md", enabledDefault: true },
-      { id: "poteto-mode", path: "skills/poteto-mode/SKILL.md", enabledDefault: true },
+      { id: "pstack-begin", path: "skills/pstack-begin/SKILL.md", enabledDefault: true },
     ]);
     expect(stamped.capabilities.hooks).toEqual(manifest.capabilities.hooks);
   });

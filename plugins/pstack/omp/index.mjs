@@ -7,7 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const mandate = readFileSync(join(root, "hooks", "session-start-context.md"), "utf8");
 const marker = "[pstack OMP instructions]";
 const adapter = `${marker}
-A pstack skill's URL is skill://pstack/<name> when OMP's skill list names pstack/<name>, and skill://<name> otherwise; read a file inside it as that URL followed by /<path>. Before following a pstack skill, read skill://poteto-mode/references/omp-tools.md, or skill://pstack/poteto-mode/references/omp-tools.md when the list names pstack/poteto-mode, for OMP tool and model mappings. Resolve every pstack:<name> skill in the following instructions by reading its URL. For example, read skill://poteto-mode for pstack:poteto-mode, or skill://pstack/poteto-mode when the list names pstack/poteto-mode. Do not read pstack skills by their absolute install path, which can sit in a folder the user restricted.`;
+A pstack skill's URL is skill://pstack/<name> when OMP's skill list names pstack/<name>, and skill://<name> otherwise; read a file inside it as that URL followed by /<path>. Before following a pstack skill, read skill://pstack-begin/references/omp-tools.md, or skill://pstack/pstack-begin/references/omp-tools.md when the list names pstack/pstack-begin, for OMP tool and model mappings. Resolve every pstack:<name> skill in the following instructions by reading its URL. For example, read skill://pstack-begin for pstack:pstack-begin, or skill://pstack/pstack-begin when the list names pstack/pstack-begin. Do not read pstack skills by their absolute install path, which can sit in a folder the user restricted.`;
 
 function instructions(routed) {
   return routed ? `${adapter}\n${mandate}` : adapter;

@@ -5,13 +5,13 @@ description: Mine the active transcript for durable learnings and route each to 
 
 # Reflect
 
-On Codex, read the [platform mapping](../poteto-mode/references/codex-tools.md), including its per-skill notes, before following this skill.
+On Codex, read the [platform mapping](../pstack-begin/references/codex-tools.md), including its per-skill notes, before following this skill.
 
-On GitHub Copilot, read the [platform mapping](../poteto-mode/references/copilot-tools.md), including its per-skill notes, before following this skill.
+On GitHub Copilot, read the [platform mapping](../pstack-begin/references/copilot-tools.md), including its per-skill notes, before following this skill.
 
-On Muse, read the [platform mapping](../poteto-mode/references/muse-tools.md), including its per-skill notes, before following this skill.
+On Muse, read the [platform mapping](../pstack-begin/references/muse-tools.md), including its per-skill notes, before following this skill.
 
-On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.
+On Antigravity, read the [platform mapping](../pstack-begin/references/agy-tools.md), including its per-skill notes, before following this skill.
 
 Mine this conversation for durable learnings and route each to an edit on an existing skill.
 

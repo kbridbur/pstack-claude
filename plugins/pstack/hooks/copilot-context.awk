@@ -1,5 +1,5 @@
 # Prints the GitHub Copilot SessionStart output: one JSON object whose
-# additionalContext is the poteto-mode mandate with the Copilot notes inside its
+# additionalContext is the pstack-begin mandate with the Copilot notes inside its
 # closing tag. Run after json.awk and setup-pstack's sheet.awk, with the sheet
 # as input, -v found=<1 when the sheet exists>, and PSTACK_HOOKS=<this
 # directory> in the environment.

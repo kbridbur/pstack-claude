@@ -6,12 +6,12 @@ import { isDeepStrictEqual } from "node:util";
 import { code, codeList, PLUGIN, SKILLS } from "./plugin.mjs";
 
 // Every runtime other than Claude Code that reads the skills through a mapping
-// file under poteto-mode/references/. A row gives the runtime the generated
-// Model names section in its mapping file, a pointer in poteto-mode's
+// file under pstack-begin/references/. A row gives the runtime the generated
+// Model names section in its mapping file, a pointer in pstack-begin's
 // Platform Adaptation sentence, and a row with a `key` its
 // models.json block, checked by `checkModels`. A `skillPreambles` runtime also gets a preamble under
 // the first heading of each skill its Per-skill notes table lists. Pi has
-// none: its one pointer is in poteto-mode's Platform
+// none: its one pointer is in pstack-begin's Platform
 // Adaptation section. `manifest` is the file the generator stamps VERSION
 // into, `validate` checks the runtime's packaging against the tree once that
 // manifest parses. Skills-only rows omit `manifest` and `validate`; they still
@@ -23,7 +23,7 @@ import { code, codeList, PLUGIN, SKILLS } from "./plugin.mjs";
 // file either. Its `stampManifest` rewrites the manifest's skill list from the tree.
 // MiniMax Code reads the Claude Code build as it ships, so its row names the
 // Claude Code manifest and stamps no preambles; its one pointer is in
-// poteto-mode's Platform Adaptation section, as Pi's is.
+// pstack-begin's Platform Adaptation section, as Pi's is.
 // Antigravity keys its hooks by group name instead of the shared hooks schema.
 export const RUNTIMES = [
   {
@@ -129,15 +129,15 @@ export const RUNTIMES = [
   },
 ].map((runtime) => ({
   ...runtime,
-  tools: `${SKILLS}/poteto-mode/references/${runtime.mapping}`,
+  tools: `${SKILLS}/pstack-begin/references/${runtime.mapping}`,
   notesHeader: `| Skill | On ${runtime.name} |`,
   preamble: runtime.skillPreambles
-    ? `On ${runtime.name}, read the [platform mapping](../poteto-mode/references/${runtime.mapping}), ` +
+    ? `On ${runtime.name}, read the [platform mapping](../pstack-begin/references/${runtime.mapping}), ` +
       "including its per-skill notes, before following this skill."
     : null,
 }));
 
-// poteto-mode's Platform Adaptation sentence points at each mapping in row
+// pstack-begin's Platform Adaptation sentence points at each mapping in row
 // order, so the order of RUNTIMES is the order a reader meets the runtimes.
 export const PLATFORM_ADAPTATION_OPEN = "These skills use Claude Code tool names";
 
@@ -237,8 +237,8 @@ export function validateMuseManifest(manifest, { claude, pathExists }) {
       }
     }
   }
-  if (!manifest.capabilities.skills.some((entry) => entry.id === "poteto-mode")) {
-    throw new Error(`${at}: capabilities.skills has no "poteto-mode"`);
+  if (!manifest.capabilities.skills.some((entry) => entry.id === "pstack-begin")) {
+    throw new Error(`${at}: capabilities.skills has no "pstack-begin"`);
   }
   for (const { id, script } of MUSE_HOOKS) {
     if (!pathExists(`${PLUGIN}/${script}`)) throw new Error(`${at}: SessionStart hook "${id}" runs ${script}, which is not in the plugin`);
@@ -572,7 +572,7 @@ export function validateOmpPackage(manifest, { marketplace, pathExists }) {
   if (!isDeepStrictEqual(manifest.omp?.extensions, ["./omp/index.mjs"])) {
     throw new Error("OMP package must load ./omp/index.mjs");
   }
-  for (const path of ["omp/index.mjs", "skills/poteto-mode/SKILL.md", "hooks/session-start-context.md"]) {
+  for (const path of ["omp/index.mjs", "skills/pstack-begin/SKILL.md", "hooks/session-start-context.md"]) {
     if (!pathExists(`${PLUGIN}/${path}`)) throw new Error(`OMP package missing ${path}`);
   }
 }
@@ -607,7 +607,7 @@ export function dshModelNamesSection(models) {
 
 export function validateKimiManifest(manifest, { pathExists }) {
   if (manifest.name !== "pstack") throw new Error("kimi.plugin.json: expected pstack name");
-  if (manifest.skills !== "./plugins/pstack/skills" || !pathExists("plugins/pstack/skills/poteto-mode/SKILL.md")) {
+  if (manifest.skills !== "./plugins/pstack/skills" || !pathExists("plugins/pstack/skills/pstack-begin/SKILL.md")) {
     throw new Error("kimi.plugin.json: skills must point to the packaged skill tree");
   }
   if (manifest.systemPromptPath !== "./plugins/pstack/hooks/kimi-instructions.md" || !pathExists("plugins/pstack/hooks/kimi-instructions.md")) {
@@ -631,7 +631,7 @@ export function validateGrokPlugin(manifest, { pathExists, agentSkills }) {
   if (manifest.name !== "pstack" || !isDeepStrictEqual(manifest.skills, ["./skills", "./grok/skills"])) {
     throw new Error("Grok manifest must name pstack and list both skill directories");
   }
-  for (const path of ["skills/poteto-mode/SKILL.md", "grok/skills/pstack-routing/SKILL.md"]) {
+  for (const path of ["skills/pstack-begin/SKILL.md", "grok/skills/pstack-routing/SKILL.md"]) {
     if (!pathExists(`${PLUGIN}/${path}`)) throw new Error(`Grok plugin missing ${path}`);
   }
   agentSkills(`${PLUGIN}/grok/skills`);

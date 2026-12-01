@@ -38,7 +38,7 @@ const options = {
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 test("Grok packaging requires both skill trees and valid routing frontmatter", () => {
-  file("skills/poteto-mode/SKILL.md");
+  file("skills/pstack-begin/SKILL.md");
   file("grok/skills/pstack-routing/SKILL.md", "---\nname: pstack-routing\ndescription: Route tasks\n---\n");
   expect(() => validateGrokPlugin(manifest, options)).not.toThrow();
   expect(() => validateGrokPlugin({ ...manifest, skills: ["./grok/skills"] }, options)).toThrow("both skill directories");

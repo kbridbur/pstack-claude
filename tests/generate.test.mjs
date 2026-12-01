@@ -104,7 +104,7 @@ describe("regions", () => {
   });
 
   test("applyRegions stamps in place and is idempotent", () => {
-    const file = "plugins/pstack/skills/swarm/SKILL.md";
+    const file = "plugins/pstack/skills/run-parallel-tasks/SKILL.md";
     const text = "# swarm\n\n## Models\n\nstale\n\n## After\nkeep\n\n## Reasoning effort\n";
     const once = applyRegions(file, text, models);
     expect(once).not.toContain("stale");
@@ -114,8 +114,8 @@ describe("regions", () => {
   });
 
   test("applyRegions throws when an owned file lost its anchor", () => {
-    expect(() => applyRegions("plugins/pstack/skills/swarm/SKILL.md", "# swarm\n\n## Reasoning effort\n", models)).toThrow(
-      "plugins/pstack/skills/swarm/SKILL.md: no anchor for the Models section to stamp",
+    expect(() => applyRegions("plugins/pstack/skills/run-parallel-tasks/SKILL.md", "# swarm\n\n## Reasoning effort\n", models)).toThrow(
+      "plugins/pstack/skills/run-parallel-tasks/SKILL.md: no anchor for the Models section to stamp",
     );
   });
 
@@ -129,7 +129,7 @@ describe("regions", () => {
     const stamped = applyRegions(file, readFileSync(join(repoRoot, file), "utf8"), models);
     const sheet = spanned(fenceUnder("Write the override sheet", "markdown"), lines(stamped))?.join("\n") ?? "";
     expect(sheet).not.toContain("leaves it on unless the environment sets `PSTACK_SESSION_HOOK=off`");
-    expect(sheet).toContain("`session hook: off` stops the supported runtime's pstack routing hook from injecting the poteto-mode mandate; any other value, or no line, leaves it on.");
+    expect(sheet).toContain("`session hook: off` stops the supported runtime's pstack routing hook from injecting the pstack-begin mandate; any other value, or no line, leaves it on.");
     expect(sheet).toContain("Setting `PSTACK_SESSION_HOOK=off` in the environment also keeps the hook off on Claude Code, and on Codex, GitHub Copilot, Muse, and Antigravity when the runtime passes the variable to its hooks;");
     expect(sheet).toContain("MiniMax Code passes its hooks a fixed set of variables, and the OMP, OpenCode, and Pi plugins read only the sheet.");
   });
@@ -166,7 +166,7 @@ describe("runtime model names", () => {
 
 describe("strayModelSlugs", () => {
   test("a slug inside an owned region is exempt", () => {
-    const file = "plugins/pstack/skills/swarm/SKILL.md";
+    const file = "plugins/pstack/skills/run-parallel-tasks/SKILL.md";
     const text = applyRegions(file, "# swarm\n\n## Models\n\nx\n\n## Reasoning effort\n", models);
     expect(strayModelSlugs(file, text, models)).toEqual([]);
   });
@@ -179,7 +179,7 @@ describe("strayModelSlugs", () => {
   });
 
   test("a slug outside the owned region of an owned file is a stray", () => {
-    const file = "plugins/pstack/skills/swarm/SKILL.md";
+    const file = "plugins/pstack/skills/run-parallel-tasks/SKILL.md";
     const text = applyRegions(file, "# swarm\n\n## Models\n\nx\n\n## Setup\n\nPrefer claude-sonnet-4-6.\n\n## Reasoning effort\n", models);
     const strays = strayModelSlugs(file, text, models);
     expect(strays).toHaveLength(1);
@@ -333,10 +333,10 @@ describe("slashCommands", () => {
     expect(() => slashCommands("# R\n\nno table\n", ["a"])).toThrow("table header not found");
   });
 
-  test("the live reference names exactly the public skills, poteto-mode first", () => {
+  test("the live reference names exactly the public skills, pstack-begin first", () => {
     const text = readFileSync(join(repoRoot, "docs/reference.md"), "utf8");
     const rows = slashCommands(text, publicSkills(join(repoRoot, "plugins/pstack/skills")));
-    expect(rows[0].name).toBe("poteto-mode");
+    expect(rows[0].name).toBe("pstack-begin");
   });
 });
 
@@ -404,22 +404,22 @@ describe("deriveSkill", () => {
   });
 
   test("leaves a prose mention of the flag alone", () => {
-    const text = front("", "automate-me") + "Never write `disable-model-invocation: true` on a skill.\n";
-    expect(deriveSkill("plugins/pstack/skills/automate-me/SKILL.md", text, models, leads)).toBe(text);
+    const text = front("", "capture-workflow-preferences") + "Never write `disable-model-invocation: true` on a skill.\n";
+    expect(deriveSkill("plugins/pstack/skills/capture-workflow-preferences/SKILL.md", text, models, leads)).toBe(text);
   });
 
   test("leaves a flag line in the body alone when the frontmatter has none", () => {
-    const text = front("", "automate-me") + "disable-model-invocation: true\n";
-    expect(deriveSkill("plugins/pstack/skills/automate-me/SKILL.md", text, models, leads)).toBe(text);
+    const text = front("", "capture-workflow-preferences") + "disable-model-invocation: true\n";
+    expect(deriveSkill("plugins/pstack/skills/capture-workflow-preferences/SKILL.md", text, models, leads)).toBe(text);
   });
 
   test("appends and stamps a Models section when upstream has none", () => {
-    const out = deriveSkill("plugins/pstack/skills/swarm/SKILL.md", front("disable-model-invocation: true\n"), models, leads);
+    const out = deriveSkill("plugins/pstack/skills/run-parallel-tasks/SKILL.md", front("disable-model-invocation: true\n"), models, leads);
     expect(out.endsWith("body\n\n## Models\n\nRole defaults, stamped from")).toBe(false);
     expect(out).toContain("body\n\n## Models\n\nRole defaults, stamped from");
     expect(out).toContain("- swarm workers:");
     expect(out.endsWith("\n")).toBe(true);
-    expect(deriveSkill("plugins/pstack/skills/swarm/SKILL.md", out, models, leads)).toBe(out);
+    expect(deriveSkill("plugins/pstack/skills/run-parallel-tasks/SKILL.md", out, models, leads)).toBe(out);
   });
 
   test("leaves a region whose anchor upstream lacks unstamped instead of throwing", () => {
@@ -436,13 +436,13 @@ describe("deriveSkill", () => {
   });
 
   test("appends the Reasoning effort section after the Models section", () => {
-    const out = deriveSkill("plugins/pstack/skills/swarm/SKILL.md", front("disable-model-invocation: true\n"), models, leads);
+    const out = deriveSkill("plugins/pstack/skills/run-parallel-tasks/SKILL.md", front("disable-model-invocation: true\n"), models, leads);
     expect(out.indexOf("## Models")).toBeLessThan(out.indexOf("## Reasoning effort"));
     expect(out).toContain("`effort` on the Claude Code `Agent` call");
   });
 
   test("stamps a file's lead line in its own paragraph under the first heading", () => {
-    for (const file of ["plugins/pstack/skills/teach/SKILL.md", "plugins/pstack/skills/poteto-mode/playbooks/refactoring.md"]) {
+    for (const file of ["plugins/pstack/skills/teach/SKILL.md", "plugins/pstack/skills/pstack-begin/playbooks/refactoring.md"]) {
       const text = "---\nname: teach\ndescription: d\n---\n\n# Title\n\nbody\n";
       const out = deriveSkill(file, text, models, leads);
       expect(out).toBe(text.replace("# Title\n\n", `# Title\n\n${leads.get(file).join("\n\n")}\n\n`));
@@ -486,16 +486,16 @@ describe("lead lines", () => {
   test("Codex, Copilot, Muse, and Antigravity stamp noted skill preambles; the other runtimes, including DSH, stamp none", () => {
     expect(RUNTIMES.map((r) => r.name)).toEqual(["Codex", "Pi", "GitHub Copilot", "Muse", "MiniMax Code", "Antigravity", "OMP", "Kimi Code CLI", "Grok Build", "DeepSeek Harness", "OpenCode 2"]);
     expect(codex.preamble).toBe(
-      "On Codex, read the [platform mapping](../poteto-mode/references/codex-tools.md), including its per-skill notes, before following this skill.",
+      "On Codex, read the [platform mapping](../pstack-begin/references/codex-tools.md), including its per-skill notes, before following this skill.",
     );
     expect(copilot.preamble).toBe(
-      "On GitHub Copilot, read the [platform mapping](../poteto-mode/references/copilot-tools.md), including its per-skill notes, before following this skill.",
+      "On GitHub Copilot, read the [platform mapping](../pstack-begin/references/copilot-tools.md), including its per-skill notes, before following this skill.",
     );
     expect(RUNTIMES.find((r) => r.name === "Muse").preamble).toBe(
-      "On Muse, read the [platform mapping](../poteto-mode/references/muse-tools.md), including its per-skill notes, before following this skill.",
+      "On Muse, read the [platform mapping](../pstack-begin/references/muse-tools.md), including its per-skill notes, before following this skill.",
     );
     expect(RUNTIMES.find((r) => r.name === "Antigravity").preamble).toBe(
-      "On Antigravity, read the [platform mapping](../poteto-mode/references/agy-tools.md), including its per-skill notes, before following this skill.",
+      "On Antigravity, read the [platform mapping](../pstack-begin/references/agy-tools.md), including its per-skill notes, before following this skill.",
     );
     expect(RUNTIMES.find((r) => r.name === "Kimi Code CLI").preamble).toBeNull();
     expect(pi.preamble).toBeNull();
@@ -507,8 +507,8 @@ describe("lead lines", () => {
     expect([...leads.values()].flat().filter((line) => /(?:pi|minimax|dsh)-tools\.md/.test(line))).toEqual([]);
   });
 
-  test("poteto-mode's Platform Adaptation sentence points at every runtime's mapping in RUNTIMES order", () => {
-    const text = readFileSync(join(repoRoot, "plugins/pstack/skills/poteto-mode/SKILL.md"), "utf8");
+  test("pstack-begin's Platform Adaptation sentence points at every runtime's mapping in RUNTIMES order", () => {
+    const text = readFileSync(join(repoRoot, "plugins/pstack/skills/pstack-begin/SKILL.md"), "utf8");
     const pointers = [...text.matchAll(/On ([^,.]+), read \[`references\/([^`]+)`\]/g)].map(([, name, mapping]) => [name, mapping]);
     expect(pointers).toEqual(RUNTIMES.map((r) => [r.name, r.mapping]));
   });
@@ -570,8 +570,8 @@ describe("plan, changes, apply", () => {
   };
   const snapshot = (dir) => Object.fromEntries(walk(dir).map((path) => [path, readFileSync(path, "utf8")]));
   const quiet = { log: () => {} };
-  const PLANNED = "plugins/pstack/skills/poteto-mode/references/licenses/LICENSE";
-  const STRAY = "plugins/pstack/skills/poteto-mode/references/agents/stray.md";
+  const PLANNED = "plugins/pstack/skills/pstack-begin/references/licenses/LICENSE";
+  const STRAY = "plugins/pstack/skills/pstack-begin/references/agents/stray.md";
 
   test("the working tree is what the plan says", () => {
     expect(changes(repoRoot, plan(repoRoot))).toEqual([]);
@@ -585,7 +585,7 @@ describe("plan, changes, apply", () => {
     expect(mapped).toBeDefined();
     const intended = plan(repoRoot);
     expect(intended.files[runtime.tools]).toContain(runtime.modelNames(models));
-    expect(intended.files["plugins/pstack/skills/poteto-mode/SKILL.md"]).toContain("references/dsh-tools.md");
+    expect(intended.files["plugins/pstack/skills/pstack-begin/SKILL.md"]).toContain("references/dsh-tools.md");
     expect(Object.hasOwn(intended.files, "undefined")).toBe(false);
     // plan() exercises VERSIONED_MANIFESTS; problems() exercises the separate
     // packaging loop. Neither may attempt read(undefined) for a skills-only row.
@@ -723,18 +723,18 @@ describe("plan, changes, apply", () => {
     const cases = [
       [
         PORTABLE_ASSETS,
-        { source: "NOTICE-skills.md", target: "poteto-mode/references/NOTICE.md" },
-        "plugins/pstack/skills/poteto-mode/references/NOTICE.md is not directly inside a generator-owned directory",
+        { source: "NOTICE-skills.md", target: "pstack-begin/references/NOTICE.md" },
+        "plugins/pstack/skills/pstack-begin/references/NOTICE.md is not directly inside a generator-owned directory",
       ],
       [
         PORTABLE_ASSETS,
-        { source: "LICENSE", target: "poteto-mode/references/licenses/old/LICENSE" },
-        "plugins/pstack/skills/poteto-mode/references/licenses/old/LICENSE is not directly inside a generator-owned directory",
+        { source: "LICENSE", target: "pstack-begin/references/licenses/old/LICENSE" },
+        "plugins/pstack/skills/pstack-begin/references/licenses/old/LICENSE is not directly inside a generator-owned directory",
       ],
       [
         OWNED_DIRS,
-        "plugins/pstack/skills/poteto-mode/references/agents/nested",
-        "generator-owned directory plugins/pstack/skills/poteto-mode/references/agents/nested is nested inside plugins/pstack/skills/poteto-mode/references/agents",
+        "plugins/pstack/skills/pstack-begin/references/agents/nested",
+        "generator-owned directory plugins/pstack/skills/pstack-begin/references/agents/nested is nested inside plugins/pstack/skills/pstack-begin/references/agents",
       ],
     ];
     for (const [list, entry, message] of cases) {
@@ -769,7 +769,7 @@ describe("plan, changes, apply", () => {
 
   test("plan converges a duplicated lead line, so --check flags the file as stale", () => {
     const root = repoCopy();
-    const file = "plugins/pstack/skills/swarm/SKILL.md";
+    const file = "plugins/pstack/skills/run-parallel-tasks/SKILL.md";
     const original = readFileSync(join(root, file), "utf8");
     expect(original).toContain(`\n\n${codex.preamble}\n`);
     writeFileSync(join(root, file), original.replace(`\n\n${codex.preamble}\n`, `\n\n${codex.preamble}\n${codex.preamble}\n`));
@@ -780,7 +780,7 @@ describe("plan, changes, apply", () => {
 
   test("two producers on one path compose", () => {
     const root = repoCopy();
-    const skill = "plugins/pstack/skills/swarm/SKILL.md";
+    const skill = "plugins/pstack/skills/run-parallel-tasks/SKILL.md";
     const text = (rel) => readFileSync(join(root, rel), "utf8");
     writeFileSync(
       join(root, skill),
@@ -793,7 +793,7 @@ describe("plan, changes, apply", () => {
   });
 
   test("plan refuses a path two producers write whole with different text", () => {
-    const target = "poteto-mode/references/licenses/LICENSE";
+    const target = "pstack-begin/references/licenses/LICENSE";
     PORTABLE_ASSETS.push({ source: "NOTICE-skills.md", target });
     try {
       expect(() => plan(repoRoot)).toThrow(`plugins/pstack/skills/${target} is planned twice with different text`);
@@ -822,7 +822,7 @@ describe("plan, changes, apply", () => {
   test("problems reports a lead line in a file that does not own it", () => {
     const root = repoCopy();
     append(root, "plugins/pstack/skills/tdd/SKILL.md", `\n${codex.preamble}\n`);
-    const codexTools = "plugins/pstack/skills/poteto-mode/references/codex-tools.md";
+    const codexTools = "plugins/pstack/skills/pstack-begin/references/codex-tools.md";
     writeFileSync(join(root, codexTools), readFileSync(join(root, codexTools), "utf8").replace(/^\| `why` \|.*\n/m, ""));
     const failures = problems(root).filter((f) => f.startsWith("generator-owned lead lines"));
     expect(failures).toHaveLength(1);
@@ -861,7 +861,7 @@ describe("plan, changes, apply", () => {
 
   test("a write run regenerates before it validates, so a slug left only in a stale copy passes", () => {
     const root = repoCopy();
-    const copy = "plugins/pstack/skills/poteto-mode/references/agents/comment-sicko.md";
+    const copy = "plugins/pstack/skills/pstack-begin/references/agents/comment-sicko.md";
     append(root, copy, "\nUse claude-opus-99 here.\n");
     expect(generate(root).status).toBe(0);
     expect(readFileSync(join(root, copy), "utf8")).toBe(

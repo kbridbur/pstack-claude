@@ -3,7 +3,7 @@
   "name": "pstack",
   "displayName": "pstack (Muse port)",
   "version": "0.9.162",
-  "description": "If you want to go fast, go deep first. pstack helps you write less, but higher quality code. Rigorous agent workflows you can parallelize with confidence. Muse port of the Claude Code plugin; skills are shared, tool names resolve via skills/poteto-mode/references/muse-tools.md. Original pstack by Lauren Tan (poteto).",
+  "description": "If you want to go fast, go deep first. pstack helps you write less, but higher quality code. Rigorous agent workflows you can parallelize with confidence. Muse port of the Claude Code plugin; skills are shared, tool names resolve via skills/pstack-begin/references/muse-tools.md. Original pstack by Lauren Tan (poteto).",
   "compat": {
     "source": "native",
     "manifestDir": ".muse-plugin"
@@ -16,18 +16,8 @@
         "enabledDefault": true
       },
       {
-        "id": "arena",
-        "path": "skills/arena/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "automate-me",
-        "path": "skills/automate-me/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "babysit",
-        "path": "skills/babysit/SKILL.md",
+        "id": "audit-code-comments",
+        "path": "skills/audit-code-comments/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -41,13 +31,28 @@
         "enabledDefault": true
       },
       {
-        "id": "bro",
-        "path": "skills/bro/SKILL.md",
+        "id": "capture-workflow-preferences",
+        "path": "skills/capture-workflow-preferences/SKILL.md",
         "enabledDefault": true
       },
       {
-        "id": "correct",
-        "path": "skills/correct/SKILL.md",
+        "id": "catch-up",
+        "path": "skills/catch-up/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "catch-up-video",
+        "path": "skills/catch-up-video/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "compare-candidates",
+        "path": "skills/compare-candidates/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "comprehensive-branch-review",
+        "path": "skills/comprehensive-branch-review/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -63,11 +68,6 @@
       {
         "id": "deslop",
         "path": "skills/deslop/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "figure-it-out",
-        "path": "skills/figure-it-out/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -101,18 +101,13 @@
         "enabledDefault": true
       },
       {
-        "id": "ketchup",
-        "path": "skills/ketchup/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "ketchup-video",
-        "path": "skills/ketchup-video/SKILL.md",
-        "enabledDefault": true
-      },
-      {
         "id": "maintain-formal-verification-skill",
         "path": "skills/maintain-formal-verification-skill/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "maintain-open-pr",
+        "path": "skills/maintain-open-pr/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -126,18 +121,13 @@
         "enabledDefault": true
       },
       {
-        "id": "no-comments",
-        "path": "skills/no-comments/SKILL.md",
+        "id": "plan-complex-work",
+        "path": "skills/plan-complex-work/SKILL.md",
         "enabledDefault": true
       },
       {
-        "id": "poteto-help",
-        "path": "skills/poteto-help/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "poteto-mode",
-        "path": "skills/poteto-mode/SKILL.md",
+        "id": "prevent-repeated-mistakes",
+        "path": "skills/prevent-repeated-mistakes/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -261,6 +251,16 @@
         "enabledDefault": true
       },
       {
+        "id": "pstack-begin",
+        "path": "skills/pstack-begin/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "pstack-help",
+        "path": "skills/pstack-help/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "recall",
         "path": "skills/recall/SKILL.md",
         "enabledDefault": true
@@ -273,6 +273,21 @@
       {
         "id": "reframe",
         "path": "skills/reframe/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "review-correctness-and-security",
+        "path": "skills/review-correctness-and-security/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "review-maintainability",
+        "path": "skills/review-maintainability/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "run-parallel-tasks",
+        "path": "skills/run-parallel-tasks/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -291,13 +306,13 @@
         "enabledDefault": true
       },
       {
-        "id": "statechart",
-        "path": "skills/statechart/SKILL.md",
+        "id": "simplify-response",
+        "path": "skills/simplify-response/SKILL.md",
         "enabledDefault": true
       },
       {
-        "id": "swarm",
-        "path": "skills/swarm/SKILL.md",
+        "id": "statechart",
+        "path": "skills/statechart/SKILL.md",
         "enabledDefault": true
       },
       {
@@ -313,21 +328,6 @@
       {
         "id": "technical-writing",
         "path": "skills/technical-writing/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "thermo-nuclear-code-quality-review",
-        "path": "skills/thermo-nuclear-code-quality-review/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "thermo-nuclear-review",
-        "path": "skills/thermo-nuclear-review/SKILL.md",
-        "enabledDefault": true
-      },
-      {
-        "id": "thermos",
-        "path": "skills/thermos/SKILL.md",
         "enabledDefault": true
       },
       {

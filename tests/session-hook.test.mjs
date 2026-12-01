@@ -145,7 +145,7 @@ describe("SessionStart hook", () => {
   ])("the %s mandate names only skills that exist", (_, text, pattern = /(?:pstack:|`\/)([a-z0-9-]+)/g) => {
     const named = [...text.matchAll(pattern)].map((m) => m[1]);
     const skills = new Set(agentSkills(join(pluginRoot, "skills")).map(({ name }) => name));
-    expect(named).toContain("poteto-mode");
+    expect(named).toContain("pstack-begin");
     expect(named.filter((name) => !skills.has(name))).toEqual([]);
   });
 
@@ -569,7 +569,7 @@ describe("Muse SessionStart context", () => {
   test("the Muse mandate names only skills that exist", () => {
     const named = [...museMandate.matchAll(/plugin:pstack:([a-z0-9-]+)/g)].map((m) => m[1]);
     const skills = new Set(agentSkills(join(pluginRoot, "skills")).map(({ name }) => name));
-    expect(named).toContain("poteto-mode");
+    expect(named).toContain("pstack-begin");
     expect(named.filter((name) => !skills.has(name))).toEqual([]);
   });
 });
@@ -589,7 +589,7 @@ describe("a plugin root with a backslash", () => {
         });
       for (const [runtime, rootVar] of [["copilot", "COPILOT_PLUGIN_ROOT"], ["muse", "MUSE_PLUGIN_ROOT"]]) {
         const expected = run(runtime, rootVar, pluginRoot);
-        expect(expected.stdout).toContain("poteto-mode");
+        expect(expected.stdout).toContain("pstack-begin");
         const got = run(runtime, rootVar, root);
         expect({ runtime, status: got.status, out: got.stdout, err: got.stderr }).toEqual({
           runtime,

@@ -45,7 +45,7 @@ describe("OMP marketplace plugin", () => {
     const skills = readdirSync(join(packageRoot, "skills"), { withFileTypes: true })
       .filter((item) => item.isDirectory() && existsSync(join(packageRoot, "skills", item.name, "SKILL.md")))
       .map((item) => item.name);
-    expect(skills).toContain("poteto-mode");
+    expect(skills).toContain("pstack-begin");
     expect(skills).toContain("architect");
   });
 
@@ -60,8 +60,8 @@ describe("OMP marketplace plugin", () => {
     expect(main.systemPrompt[1]).toContain(readFileSync(join(plugin, "hooks/session-start-context.md"), "utf8"));
     const url = "A pstack skill's URL is skill://pstack/<name> when OMP's skill list names pstack/<name>, and skill://<name> otherwise";
     expect(main.systemPrompt[1]).toContain(url);
-    expect(main.systemPrompt[1]).toContain("read skill://poteto-mode/references/omp-tools.md, or skill://pstack/poteto-mode/references/omp-tools.md when the list names pstack/poteto-mode");
-    expect(main.systemPrompt[1]).toContain("read skill://poteto-mode for pstack:poteto-mode, or skill://pstack/poteto-mode when the list names pstack/poteto-mode");
+    expect(main.systemPrompt[1]).toContain("read skill://pstack-begin/references/omp-tools.md, or skill://pstack/pstack-begin/references/omp-tools.md when the list names pstack/pstack-begin");
+    expect(main.systemPrompt[1]).toContain("read skill://pstack-begin for pstack:pstack-begin, or skill://pstack/pstack-begin when the list names pstack/pstack-begin");
     expect(main.systemPrompt[1]).not.toContain(plugin);
     expect(before(main, { agent: { kind: "main" } })).toBeUndefined();
     const child = before(event, { agent: { kind: "sub" } });
@@ -107,10 +107,10 @@ describe("OMP marketplace plugin", () => {
 
 describe("omp-tools.md", () => {
   test("the verification, mode, and reflect skills write to and look in OMP's native skill folders", () => {
-    const mapping = readFileSync(join(plugin, "skills/poteto-mode/references/omp-tools.md"), "utf8");
+    const mapping = readFileSync(join(plugin, "skills/pstack-begin/references/omp-tools.md"), "utf8");
     const rows = mapping.split("\n");
     const want = {
-      "automate-me": ["to `.omp/skills/<handle>-mode/SKILL.md`", "`~/.omp/agent/skills/`"],
+      "capture-workflow-preferences": ["to `.omp/skills/<handle>-mode/SKILL.md`", "`~/.omp/agent/skills/`"],
       "create-verification-skill": ["write it to `.omp/skills/verify/`"],
       "maintain-verification-skill": ["under `.omp/skills/` first"],
       "create-formal-verification-skill": ["to `.omp/skills/<area>/`"],
@@ -131,12 +131,12 @@ describe("omp-tools.md", () => {
     expect(mapping).toContain("look under `.omp/skills/verify/` first");
   });
 
-  test("skills and poteto-mode's agent kickoff resolve through skill:// URLs", () => {
-    const mapping = readFileSync(join(plugin, "skills/poteto-mode/references/omp-tools.md"), "utf8");
+  test("skills and pstack-begin's agent kickoff resolve through skill:// URLs", () => {
+    const mapping = readFileSync(join(plugin, "skills/pstack-begin/references/omp-tools.md"), "utf8");
     expect(mapping).toContain("| Invoke the `Skill` tool | Read the skill's URL: `skill://pstack/<name>` when OMP lists `pstack/<name>`, else `skill://<name>` |");
-    expect(mapping).toContain("`Read skill://poteto-mode/worker.md before anything else.`, or `Read skill://pstack/poteto-mode/worker.md before anything else.` when the list names `pstack/poteto-mode`");
+    expect(mapping).toContain("`Read skill://pstack-begin/worker.md before anything else.`, or `Read skill://pstack/pstack-begin/worker.md before anything else.` when the list names `pstack/pstack-begin`");
     expect(mapping).toContain("OMP rejects `..` inside a `skill://` URL");
-    expect(mapping).toContain('`node "$(realpath skill://poteto-mode)/scripts/check-playbooks.mjs"`');
+    expect(mapping).toContain('`node "$(realpath skill://pstack-begin)/scripts/check-playbooks.mjs"`');
     expect(mapping).toContain("pstack's own skill invocations then read `skill://pstack/<skill>`");
     expect(mapping).not.toContain("installed plugin path");
   });
@@ -147,7 +147,7 @@ describe("OMP runtime registration", () => {
   const marketplace = { plugins: [{ name: "pstack", source: "./plugins/pstack", version: "1" }] };
   const required = new Set([
     "plugins/pstack/omp/index.mjs",
-    "plugins/pstack/skills/poteto-mode/SKILL.md",
+    "plugins/pstack/skills/pstack-begin/SKILL.md",
     "plugins/pstack/hooks/session-start-context.md",
   ]);
   const options = { marketplace, pathExists: (path) => required.has(path) };

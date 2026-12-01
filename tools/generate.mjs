@@ -14,10 +14,10 @@
 //     -> each model-consuming skill's "## Models" and "## Reasoning effort" sections
 //     -> setup-pstack's Models section and override-sheet block
 //     -> the "## Model names" section of each runtime's mapping file
-//        (poteto-mode/references/codex-tools.md, pi-tools.md, copilot-tools.md)
-//   the Per-skill notes table in poteto-mode/references/codex-tools.md
+//        (pstack-begin/references/codex-tools.md, pi-tools.md, copilot-tools.md)
+//   the Per-skill notes table in pstack-begin/references/codex-tools.md
 //     -> the Codex preamble under the first heading of each listed skill's SKILL.md
-//   the Per-skill notes table in poteto-mode/references/copilot-tools.md
+//   the Per-skill notes table in pstack-begin/references/copilot-tools.md
 //     -> the GitHub Copilot preamble under the same heading, after any Codex one
 //   DRIVER_PLAYBOOKS -> the driver-skill line under each playbook's first heading
 //   plugins/pstack/models.json's roles, again
@@ -25,7 +25,7 @@
 //     -> the list of skills that dispatch on role models in hooks/session-start-copilot.md
 //   plugins/pstack/agents/comment-sicko.md, LICENSE, LICENSE-cursor-team-kit,
 //   and NOTICE-skills.md
-//     -> portable copies under poteto-mode/references/{agents,licenses}/
+//     -> portable copies under pstack-begin/references/{agents,licenses}/
 //   each principle-* skill name
 //     -> its agents/openai.yaml, which keeps it out of Codex's implicit catalog
 //   No other model name (a claude-* ID or a backticked family name) may appear
@@ -72,22 +72,22 @@ const VERSIONED_MANIFESTS = [
 export const PORTABLE_ASSETS = [
   {
     source: "plugins/pstack/agents/comment-sicko.md",
-    target: "poteto-mode/references/agents/comment-sicko.md",
+    target: "pstack-begin/references/agents/comment-sicko.md",
   },
-  { source: "LICENSE", target: "poteto-mode/references/licenses/LICENSE" },
+  { source: "LICENSE", target: "pstack-begin/references/licenses/LICENSE" },
   {
     source: "LICENSE-cursor-team-kit",
-    target: "poteto-mode/references/licenses/LICENSE-cursor-team-kit",
+    target: "pstack-begin/references/licenses/LICENSE-cursor-team-kit",
   },
-  { source: "LICENSE-thermos", target: "poteto-mode/references/licenses/LICENSE-thermos" },
-  { source: "NOTICE-skills.md", target: "poteto-mode/references/licenses/NOTICE.md" },
+  { source: "LICENSE-thermos", target: "pstack-begin/references/licenses/LICENSE-thermos" },
+  { source: "NOTICE-skills.md", target: "pstack-begin/references/licenses/NOTICE.md" },
 ];
 
 // The generator removes every entry of these directories that no planned path
 // runs through, so no hand-written file may live in one.
 export const OWNED_DIRS = [
-  `${SKILLS}/poteto-mode/references/agents`,
-  `${SKILLS}/poteto-mode/references/licenses`,
+  `${SKILLS}/pstack-begin/references/agents`,
+  `${SKILLS}/pstack-begin/references/licenses`,
 ];
 
 // Codex's per-skill metadata, planned for every principle leaf.
@@ -182,7 +182,7 @@ export function agentSkills(skillsDir) {
       throw new Error(`${path}: disable-model-invocation: true breaks model-initiated entry (CHANGES 0.9.8)`);
     }
     const userInvocable = front["user-invocable"] !== false;
-    // CHANGES 0.9.9: principle leaves are read by path from poteto-mode and
+    // CHANGES 0.9.9: principle leaves are read by path from pstack-begin and
     // stay out of the slash menu.
     if (name.startsWith("principle-") && userInvocable) {
       throw new Error(`${path}: principle leaves carry user-invocable: false (CHANGES 0.9.9)`);
@@ -395,7 +395,7 @@ export function regions(models) {
       render: () => [overrideSheetBlock(models)],
     },
     {
-      file: skillFile("poteto-mode"),
+      file: skillFile("pstack-begin"),
       name: "Platform Adaptation sentence",
       locate: lineStartingWith(PLATFORM_ADAPTATION_OPEN),
       render: () => [platformAdaptation()],
@@ -434,7 +434,7 @@ export function regions(models) {
 }
 
 const PREAMBLE_RUNTIMES = RUNTIMES.filter((runtime) => runtime.preamble);
-const DRIVER_LINE = "Resolve the driver skill through [poteto-mode's Non-negotiables](../SKILL.md#non-negotiables).";
+const DRIVER_LINE = "Resolve the driver skill through [pstack-begin's Non-negotiables](../SKILL.md#non-negotiables).";
 const DRIVER_PLAYBOOKS = ["autopilot-full", "multi-phase-plan", "refactoring", "shipping"];
 const LEAD_LINES = [...PREAMBLE_RUNTIMES.map((runtime) => runtime.preamble), DRIVER_LINE];
 
@@ -464,7 +464,7 @@ export function loadLeadLines(root = repo) {
       if (runtime.preamble) leads.set(file, [...(leads.get(file) ?? []), runtime.preamble]);
     }
   }
-  for (const playbook of DRIVER_PLAYBOOKS) leads.set(`${SKILLS}/poteto-mode/playbooks/${playbook}.md`, [DRIVER_LINE]);
+  for (const playbook of DRIVER_PLAYBOOKS) leads.set(`${SKILLS}/pstack-begin/playbooks/${playbook}.md`, [DRIVER_LINE]);
   return leads;
 }
 
@@ -724,7 +724,7 @@ function overrideSheetBlock(models) {
     "A model may carry a reasoning effort, as in `opus @xhigh` (levels: " + models.efforts.join(", ") + "); " +
     "the role's subagent then runs at that level, each entry of a panel list on its own. " +
     "`default effort` sets the level for a value without one; `session` uses the runtime's platform mapping to start from the parent session's effort. On Codex this requires active-turn metadata or an explicit effort choice. " +
-    "`session hook: off` stops the supported runtime's pstack routing hook from injecting the poteto-mode mandate; " +
+    "`session hook: off` stops the supported runtime's pstack routing hook from injecting the pstack-begin mandate; " +
     "any other value, or no line, leaves it on. " +
     "Setting `PSTACK_SESSION_HOOK=off` in the environment also keeps the hook off on Claude Code, and on Codex, GitHub Copilot, Muse, and Antigravity when the runtime passes the variable to its hooks; " +
     "MiniMax Code passes its hooks a fixed set of variables, and the OMP, OpenCode, and Pi plugins read only the sheet.\n\n" +

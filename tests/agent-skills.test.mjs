@@ -28,17 +28,17 @@ import { validateProsePaths, validateSkillsTree, walk } from "../tools/validate-
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "plugins/pstack/skills");
 const requiredPortableFiles = [
-  "poteto-mode/references/agents/comment-sicko.md",
-  "poteto-mode/references/licenses/LICENSE",
-  "poteto-mode/references/licenses/LICENSE-cursor-team-kit",
-  "poteto-mode/references/licenses/LICENSE-thermos",
-  "poteto-mode/references/licenses/NOTICE.md",
+  "pstack-begin/references/agents/comment-sicko.md",
+  "pstack-begin/references/licenses/LICENSE",
+  "pstack-begin/references/licenses/LICENSE-cursor-team-kit",
+  "pstack-begin/references/licenses/LICENSE-thermos",
+  "pstack-begin/references/licenses/NOTICE.md",
 ];
 
 describe("shared Agent Skills tree", () => {
-  test("public skills include poteto-mode and exclude every principle leaf", () => {
+  test("public skills include pstack-begin and exclude every principle leaf", () => {
     const names = publicSkills(skillsDir);
-    expect(names).toContain("poteto-mode");
+    expect(names).toContain("pstack-begin");
     expect(names.some((n) => n.startsWith("principle-"))).toBe(false);
   });
 
@@ -75,13 +75,13 @@ describe("shared Agent Skills tree", () => {
       mkdirSync(join(plugin, "hooks"), { recursive: true });
       mkdirSync(join(root, "mode/playbooks"), { recursive: true });
       mkdirSync(join(root, "mode/references"), { recursive: true });
-      writeFileSync(join(root, "mode/playbooks/babysit.md"), "# playbook\n");
+      writeFileSync(join(root, "mode/playbooks/maintain-open-pr.md"), "# playbook\n");
       writeFileSync(
         join(root, "mode/references/triage.md"),
         [
           "# Reference",
           "",
-          "Read `../playbooks/babysit.md` first.",
+          "Read `../playbooks/maintain-open-pr.md` first.",
           "Write the log to `/tmp/<slug>-resume.md` and run `/setup-pstack`.",
           "Edit `plugins/pstack/models.json`, then rerun `tools/generate.mjs`.",
           "Cursor keeps rules in `.cursor/rules/`; Claude Code has no `hooks/nope.md`.",
@@ -358,13 +358,13 @@ describe("shared Agent Skills tree", () => {
     const skills = agentSkills(skillsDir);
     expect(skills.filter(({ name }) => name.startsWith("principle-")).length).toBeGreaterThan(0);
     // Hidden from Codex's skill list, so the Codex mapping must give the path instead.
-    const codexTools = readFileSync(join(skillsDir, "poteto-mode/references/codex-tools.md"), "utf8");
-    expect(codexTools).toContain("`<poteto-mode-dir>/../principle-<title>/SKILL.md`");
+    const codexTools = readFileSync(join(skillsDir, "pstack-begin/references/codex-tools.md"), "utf8");
+    expect(codexTools).toContain("`<pstack-begin-dir>/../principle-<title>/SKILL.md`");
     // Every other skill that names a leaf carries the Codex preamble, so its reader reaches that row.
-    const preamble = "On Codex, read the [platform mapping](../poteto-mode/references/codex-tools.md)";
+    const preamble = "On Codex, read the [platform mapping](../pstack-begin/references/codex-tools.md)";
     const unreached = skills
       .map(({ name }) => name)
-      .filter((name) => !name.startsWith("principle-") && name !== "poteto-mode")
+      .filter((name) => !name.startsWith("principle-") && name !== "pstack-begin")
       .filter((name) =>
         readdirSync(join(skillsDir, name), { recursive: true })
           .filter((file) => file.endsWith(".md"))
@@ -392,7 +392,7 @@ describe("shared Agent Skills tree", () => {
         symlinkSync(join(skillsDir, name), join(installed, name), "dir");
       }
 
-      const poteto = join(installed, "poteto-mode");
+      const poteto = join(installed, "pstack-begin");
       for (const file of [
         join(poteto, "SKILL.md"),
         join(poteto, "references", "codex-tools.md"),

@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const references = fileURLToPath(new URL("../plugins/pstack/skills/poteto-mode/references", import.meta.url));
+const references = fileURLToPath(new URL("../plugins/pstack/skills/pstack-begin/references", import.meta.url));
 
 function reflectRow(file) {
   const rows = readFileSync(join(references, file), "utf8").split("\n");

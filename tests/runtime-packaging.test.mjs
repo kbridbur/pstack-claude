@@ -74,11 +74,11 @@ describe("validateMuseManifest", () => {
     schemaVersion: 1,
     compat: { source: "native", manifestDir: ".muse-plugin" },
     capabilities: {
-      skills: [{ id: "poteto-mode", path: "skills/poteto-mode/SKILL.md", enabledDefault: true }],
+      skills: [{ id: "pstack-begin", path: "skills/pstack-begin/SKILL.md", enabledDefault: true }],
       commands: [],
     },
   };
-  const files = new Set(["skills/poteto-mode/SKILL.md", "models.json", ...MUSE_HOOKS.map(({ script }) => script)].map((rel) => `plugins/pstack/${rel}`));
+  const files = new Set(["skills/pstack-begin/SKILL.md", "models.json", ...MUSE_HOOKS.map(({ script }) => script)].map((rel) => `plugins/pstack/${rel}`));
   const pathExists = (rel) => files.has(rel);
   test("needs the Claude Code name, native compat, existing paths, and each hook script", () => {
     expect(() => validateMuseManifest(ok, { claude, pathExists })).not.toThrow();
@@ -102,7 +102,7 @@ describe("validateMuseManifest", () => {
 
   test("rejects a command whose id duplicates a skill id", () => {
     const dup = structuredClone(ok);
-    dup.capabilities.commands = [{ id: "poteto-mode", path: "skills/poteto-mode/SKILL.md" }];
+    dup.capabilities.commands = [{ id: "pstack-begin", path: "skills/pstack-begin/SKILL.md" }];
     expect(() => validateMuseManifest(dup, { claude, pathExists })).toThrow("duplicates a skill id");
   });
 });
@@ -142,7 +142,7 @@ describe("manifests", () => {
 
   test("the Kimi system prompt carries the routing instruction and the mapping pointer", () => {
     const prompt = readFileSync(join(repoRoot, kimi.systemPromptPath), "utf8");
-    expect(prompt).toContain("pstack:poteto-mode");
+    expect(prompt).toContain("pstack:pstack-begin");
     expect(prompt).toContain(readFileSync(join(repoRoot, "plugins/pstack/hooks/session-start-context.md"), "utf8").trim());
     expect(prompt).toContain("kimi-tools.md");
   });

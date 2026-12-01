@@ -215,7 +215,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: plugins/pstack/skills/poteto-mode/scripts
+        working-directory: plugins/pstack/skills/pstack-begin/scripts
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

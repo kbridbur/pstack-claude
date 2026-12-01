@@ -157,8 +157,8 @@ setup_first="This Copilot home has no valid pstack model sheet"
 if [[ "$context" == *"$setup_first"* ]]; then pass "no sheet: context carries the setup-first line"; else fail "no sheet: setup-first line missing"; fi
 system_prompt="$(jq -r 'select(.type == "system.message") | .data.content' "$events")"
 listed="$(grep -c '<location>plugin</location>' <<<"$system_prompt" || true)"
-if [ "$listed" -gt 0 ] && [[ "$system_prompt" == *"<name>poteto-mode</name>"* ]]; then
-  pass "system prompt lists $listed plugin skills including poteto-mode (Copilot truncates long skill lists)"
+if [ "$listed" -gt 0 ] && [[ "$system_prompt" == *"<name>pstack-begin</name>"* ]]; then
+  pass "system prompt lists $listed plugin skills including pstack-begin (Copilot truncates long skill lists)"
 else
   fail "system prompt lists no pstack skills"
 fi
@@ -296,7 +296,7 @@ echo "setup models:$tally"
 # too, so this runs as a real install does; a -p session cannot ask, so any
 # read outside the sandbox would show up as a denied permission request.
 sandboxed() {
-  local label="$1" playbook="$2/skills/poteto-mode/playbooks/bug-fix.md" events reply
+  local label="$1" playbook="$2/skills/pstack-begin/playbooks/bug-fix.md" events reply
   full_sheet "alpha-smoke-1, beta-smoke-2"
   events="$(probe --allow-all-tools --disallow-temp-dir -p 'Answer from your pstack instructions. Reply with two lines. Line 1: "ARENA:" followed by the models the pstack arena runners role uses for me. Line 2: the first line of '"$playbook"', read with the view tool.')"
   reply="$(cat "$root/last-reply.txt")"
@@ -421,7 +421,7 @@ fi
 # 11. Interactive sessions, driven on a pseudo-terminal. The hook runs lazily,
 # after the first message is submitted, so check it lands before that turn.
 if command -v python3 >/dev/null 2>&1; then
-  events="$(cd "$work" && python3 "$repo/tests/copilot-tui.py" "$work" "/pstack:arena Two names for the date parser, parseDate or readDate. Dry run only; dispatch nothing and use no tools. Reply in one line: yes or no, does your context contain a block starting with 'You have pstack.'" --model "$model" --excluded-tools task)" || events=""
+  events="$(cd "$work" && python3 "$repo/tests/copilot-tui.py" "$work" "/pstack:compare-candidates Two names for the date parser, parseDate or readDate. Dry run only; dispatch nothing and use no tools. Reply in one line: yes or no, does your context contain a block starting with 'You have pstack.'" --model "$model" --excluded-tools task)" || events=""
   if [ -n "$events" ] && jq -e 'select(.type == "skill.invoked")' "$events" >/dev/null \
     && jq -s -e 'map(.type) as $t | ($t | index("hook.end")) as $h | ($t | index("assistant.turn_start")) as $a | $h != null and $a != null and $h < $a' "$events" >/dev/null \
     && [[ "$(hook_context "$events")" == *"You have pstack."* ]]; then

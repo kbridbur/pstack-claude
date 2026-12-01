@@ -7,7 +7,7 @@ Statuses:
 - `native`: Pi does it without pstack code.
 - `extension`: the [pstack Pi extension](../plugins/pstack/pi/index.ts) does it, proven by the named offline test.
 - `script`: a vendored script reads Pi's layout, proven by the named test.
-- `mapping`: the skills already describe the behavior in prose, and [pi-tools.md](../plugins/pstack/skills/poteto-mode/references/pi-tools.md) names the Pi equivalent.
+- `mapping`: the skills already describe the behavior in prose, and [pi-tools.md](../plugins/pstack/skills/pstack-begin/references/pi-tools.md) names the Pi equivalent.
 - `difference`: Pi behaves differently, and the reason column says why no skill depends on it for a correct result.
 - `n/a`: the plugin mentions it but no behavior depends on it.
 
@@ -28,7 +28,7 @@ The Live column records the end-to-end run on real Pi with `PSTACK_PI_LIVE=1` (`
 | T11 | `Skill` tool and `/command` | Pi lists skills in the system prompt; `/skill:<name>` forces one | native | Pi docs/skills.md | n/a |
 | T12 | `pstack:` skill namespace | Skills load under their bare names and run as `/skill:<name>`; agent types keep `pstack:` | difference | Command spelling only. Skills name each other by bare name in prose, and agent types resolve with the prefix. | n/a |
 | T13 | `AskUserQuestion` | `ask_user_question` with the same shape; without a UI, and in a child agent, it fails and tells the model to ask in plain text. `pi ask tool: off` in the override sheet skips the registration, so another extension can own the name | extension | `a single-select question returns the chosen label` | n/a |
-| T14 | `TaskCreate`/`TaskUpdate`/`TodoWrite` | poteto-mode's own `todo.md` fallback | mapping | poteto-mode Platform Adaptation; pi-tools.md Tool actions | n/a |
+| T14 | `TaskCreate`/`TaskUpdate`/`TodoWrite` | pstack-begin's own `todo.md` fallback | mapping | pstack-begin Platform Adaptation; pi-tools.md Tool actions | n/a |
 | T15 | `Read`/`Edit`/`Write`/`Bash`/`Grep`/`Glob` | `read`, `edit`, `write`, `bash`; `grep`, `find`, `ls` when enabled | native | pi-tools.md Tool actions | n/a |
 | T16 | `WebFetch`/`WebSearch` | `curl` through `bash`; web search through an MCP server | difference | No skill names either tool. Fetching works through `bash`. | n/a |
 | T17 | `ScheduleWakeup` (other named tools are never referenced) | `schedule_wakeup` with the same shape | extension | `clamps to 60 s and fires the prompt as a follow-up custom message that starts a turn` | VERIFIED |
@@ -47,7 +47,7 @@ The Live column records the end-to-end run on real Pi with `PSTACK_PI_LIVE=1` (`
 | H03 | `~/.claude` config directory | `$PI_CODING_AGENT_DIR` or `~/.pi/agent` | mapping | setup-pstack references/runtimes.md | n/a |
 | H04 | Override sheet plus `@` include | The extension adds the whole sheet to the system prompt, children included | extension | `a child pi gets the sheet but not the mandate` | VERIFIED |
 | H05 | `CLAUDE.md` instructions file | Pi loads `AGENTS.md` or `CLAUDE.md` per directory, plus `~/.pi/agent/AGENTS.md` | native | pi-tools.md Instructions file | n/a |
-| H06 | `.claude/settings.local.json` env for todo tools | Pi has no todo tools; the `todo.md` fallback applies | n/a | poteto-mode Platform Adaptation | n/a |
+| H06 | `.claude/settings.local.json` env for todo tools | Pi has no todo tools; the `todo.md` fallback applies | n/a | pstack-begin Platform Adaptation | n/a |
 | H07 | A sheet committed at `<repo>/.claude/pstack-models.md` replaces the user's sheet in that project | The extension reads the same path: the git root of the working directory, or the directory itself when git cannot say. The prompt sheet, model routing, and agent host read the session's working directory on each use. The `pi agent tools: off` and `pi ask tool: off` lines are read at install, from the directory Pi started in, because Pi registers tools at install and gives the extension no session directory there; after a resume into another project they still follow the start directory | extension | `a sheet committed at the git root replaces the agent sheet, from a subdirectory` | n/a |
 | F01 | `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects` transcripts | `find-transcript.mjs` reads Pi sessions and follows the active branch | script | `a Pi session's opening prompt is the first user message on the branch that ends at the last entry` | VERIFIED |
 | F07 | Own transcript as evidence | Same reader; `worktree-audit.mjs` scans Pi session roots | script | `a Pi session in a second transcripts root marks the worktree it ran in as a recent chat` | n/a |
@@ -60,7 +60,7 @@ The Live column records the end-to-end run on real Pi with `PSTACK_PI_LIVE=1` (`
 | S02 | `verify` skill | Read the project skill by path or add it to Pi's `skills` setting | mapping | pi-tools.md Driver and bundled skills | n/a |
 | S03 | `loop` skill | `/loop [interval] <prompt>` and self-paced `schedule_wakeup` | extension | `a fixed interval runs now and then on every interval until /loop stop` | VERIFIED |
 | S04 | `plugin-dev:skill-development` | Pi's skills docs and the Agent Skills specification | mapping | pi-tools.md Driver and bundled skills | n/a |
-| S05 | Bundled `babysit` disambiguation | Pi has no bundled `babysit`, so only pstack's exists | n/a | poteto-mode Non-negotiables | n/a |
+| S05 | Bundled `maintain-open-pr` disambiguation | Pi has no bundled `maintain-open-pr`, so only pstack's exists | n/a | pstack-begin Non-negotiables | n/a |
 | S06 | `superpowers`, `code-review`, `simplify`, `security-review` | Not present on Pi | difference | Mentions only. The hook text defers to other mandates, and no workflow requires these skills. | n/a |
 | S07a | Frontmatter `user-invocable: false` | Pi ignores it, so the 23 `principle-*` skills appear in `/skill:` completion | difference | Menu visibility only. The model still loads each principle skill by name, as on Claude Code. | n/a |
 | S07b | Frontmatter `paths:` auto-load | The extension notes the skill on the first matching file read or edit | extension | `the first matching file gets a one-line note naming the skill, once per session` | n/a |

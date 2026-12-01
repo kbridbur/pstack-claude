@@ -16,10 +16,10 @@ const agents = readdirSync(join(pluginRoot, "agents"))
 // mapping names each one to route it to built-in self or research. The Codex
 // mapping lists the bare names that have no spawn_agent type.
 const rosters = [
-  ["skills/poteto-mode/references/pi-tools.md", (name) => new RegExp(`\`pstack:${name}\``)],
-  ["skills/poteto-mode/references/copilot-tools.md", (name) => new RegExp(`\`pstack:${name}\``)],
-  ["skills/poteto-mode/references/agy-tools.md", (name) => new RegExp(`\`pstack:${name}\``)],
-  ["skills/poteto-mode/references/codex-tools.md", (name) => new RegExp(`\`${name}\``)],
+  ["skills/pstack-begin/references/pi-tools.md", (name) => new RegExp(`\`pstack:${name}\``)],
+  ["skills/pstack-begin/references/copilot-tools.md", (name) => new RegExp(`\`pstack:${name}\``)],
+  ["skills/pstack-begin/references/agy-tools.md", (name) => new RegExp(`\`pstack:${name}\``)],
+  ["skills/pstack-begin/references/codex-tools.md", (name) => new RegExp(`\`${name}\``)],
 ];
 
 describe("subagent roster", () => {

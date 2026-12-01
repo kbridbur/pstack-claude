@@ -77,6 +77,50 @@ import { walk } from "./validate-skills.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+const RENAMED_SKILLS = new Map([
+  ["poteto-mode", "pstack-begin"],
+  ["poteto-help", "pstack-help"],
+  ["bro", "simplify-response"],
+  ["ketchup-video", "catch-up-video"],
+  ["ketchup", "catch-up"],
+  ["babysit", "maintain-open-pr"],
+  ["arena", "compare-candidates"],
+  ["swarm", "run-parallel-tasks"],
+  ["thermo-nuclear-code-quality-review", "review-maintainability"],
+  ["thermo-nuclear-review", "review-correctness-and-security"],
+  ["thermos", "comprehensive-branch-review"],
+  ["no-comments", "audit-code-comments"],
+  ["figure-it-out", "plan-complex-work"],
+  ["correct", "prevent-repeated-mistakes"],
+  ["automate-me", "capture-workflow-preferences"],
+  ["babysit.md", "maintain-open-pr.md"],
+  ["thermo-nuclear-review-subagent.md", "review-correctness-and-security-subagent.md"],
+  ["thermo-nuclear-code-quality-review-subagent.md", "review-maintainability-subagent.md"],
+]);
+
+export const localSkillPath = (path) => path.split("/").map((part) => RENAMED_SKILLS.get(part) ?? part).join("/");
+
+export function localSkillText(source) {
+  let text = source;
+  for (const [oldName, newName] of RENAMED_SKILLS) {
+    if (oldName.endsWith(".md")) continue;
+    if (["bro", "arena", "swarm", "correct", "thermos"].includes(oldName)) {
+      for (const prefix of ["/", "pstack:", "skills/", "name: ", "`", '"', "'", "**"]) {
+        const escaped = `${prefix}${oldName}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        text = text.replace(new RegExp(`${escaped}(?![A-Za-z0-9-])`, "g"), `${prefix}${newName}`);
+      }
+    } else {
+      text = text.replaceAll(oldName, newName);
+    }
+  }
+  return text
+    .replaceAll("audit-code-comments reviewer", "no-comments reviewer")
+    .replaceAll("compare-candidates runners", "arena runners")
+    .replaceAll("compare-candidates cross-judge pool", "arena cross-judge pool")
+    .replaceAll("run-parallel-tasks workers", "swarm workers")
+    .replaceAll("comprehensive-branch-review reviewers", "thermos reviewers");
+}
+
 const RULE_FIELDS = new Set(["pattern", "regex", "files", "replacement", "rationale"]);
 
 // A rule matches a literal `pattern` or a `regex`, optionally only in files
@@ -429,6 +473,7 @@ export function syncComponent({
   atPin = false,
   dryRun = false,
   lookUp = lstatIn,
+  localPath = (path) => path,
 }) {
   const report = {
     written: [],
@@ -445,21 +490,31 @@ export function syncComponent({
     counts: new Map(),
     hits: [],
   };
-  const portForm = (rel, raw) => {
+  const portForm = (rel, sourceRel, raw) => {
     if (isBinary(rel, raw)) return { bytes: raw, counts: new Map(), binary: true };
-    const sub = applySubstitutions(raw.toString("utf8"), rules, rel);
-    return { bytes: Buffer.from(derive(rel, sub.text)), counts: sub.counts };
+    const sub = applySubstitutions(raw.toString("utf8"), rules, sourceRel);
+    return { bytes: Buffer.from(derive(rel, localSkillText(sub.text))), counts: sub.counts };
   };
   const listed = (dir) => new Set(walk(dir).map((file) => relative(dir, file)));
-  const [oldPaths, newPaths, localPaths] = [listed(oldDir), listed(newDir), listed(localDir)];
+  const [oldSourcePaths, newSourcePaths, localPaths] = [listed(oldDir), listed(newDir), listed(localDir)];
+  const sourceByLocal = new Map();
+  for (const sourceRel of new Set([...oldSourcePaths, ...newSourcePaths])) {
+    const rel = localPath(sourceRel);
+    const previous = sourceByLocal.get(rel);
+    if (previous && previous !== sourceRel) throw new Error(`upstream paths ${previous} and ${sourceRel} both map to ${rel}`);
+    sourceByLocal.set(rel, sourceRel);
+  }
+  const oldPaths = new Set([...oldSourcePaths].map(localPath));
+  const newPaths = new Set([...newSourcePaths].map(localPath));
   const upstream = (dir, paths, rel) => {
     if (!paths.has(rel)) return null;
-    const file = join(dir, rel);
+    const sourceRel = sourceByLocal.get(rel);
+    const file = join(dir, sourceRel);
     const stat = lstatSync(file);
     // Following a link would copy whatever it points at, even outside the
     // clone, into the port.
     if (stat.isSymbolicLink()) return { symlink: true };
-    return lazyFile(gitMode(stat.mode), () => portForm(rel, readFileSync(file)));
+    return lazyFile(gitMode(stat.mode), () => portForm(rel, sourceRel, readFileSync(file)));
   };
   const portCopy = (rel) => {
     // The walk decides what exists. Where the filesystem folds case it answers
@@ -555,7 +610,9 @@ export function syncComponent({
   report.forked.sort((a, b) => b.changed - a.changed);
   if (forks) {
     const outcomeOfPath = new Map(outcomes.map(({ rel, kind }) => [rel, kind]));
-    report.undeclared = outcomes.filter(({ rel, kind }) => FORK_OUTCOMES.has(kind) && !forks.has(rel)).map(({ rel }) => rel);
+    report.undeclared = outcomes.filter(({ rel, kind }) =>
+      FORK_OUTCOMES.has(kind) && !forks.has(rel) && sourceByLocal.get(rel) === rel,
+    ).map(({ rel }) => rel);
     for (const rel of forks.keys()) {
       const kind = outcomeOfPath.get(rel);
       if (FORK_OUTCOMES.has(kind)) continue;
@@ -673,9 +730,10 @@ function main() {
       localDir: join(repo, spec.localPath),
       rules: substitutions,
       denylist,
-      exclude: spec.exclude ?? [],
-      carriedElsewhere: pathsOtherComponentsCarry(join(scratch, "clone"), upstream.components, component),
+      exclude: (spec.exclude ?? []).map(localSkillPath),
+      carriedElsewhere: pathsOtherComponentsCarry(join(scratch, "clone"), upstream.components, component).map(localSkillPath),
       derive: (rel, text) => deriveSkill(join(spec.localPath, rel), text, models, leads),
+      localPath: localSkillPath,
       forks,
       atPin,
       dryRun,

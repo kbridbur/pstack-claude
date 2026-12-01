@@ -13,7 +13,7 @@ import { mappingCoverage } from "./mapping-coverage.mjs";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const skillsDir = join(repoRoot, "plugins/pstack/skills");
-const mappingPath = join(skillsDir, "poteto-mode/references/copilot-tools.md");
+const mappingPath = join(skillsDir, "pstack-begin/references/copilot-tools.md");
 const mapping = readFileSync(mappingPath, "utf8");
 const models = loadModels();
 
@@ -57,7 +57,7 @@ describe("copilot-tools.md", () => {
         .map((f) => relative(skillsDir, f).split("/")[0]),
     );
     for (const name of noted) expect(skills.has(name)).toBe(true);
-    for (const name of ["interrogate", "setup-pstack", "no-comments", "reflect", "recall", "babysit"]) {
+    for (const name of ["interrogate", "setup-pstack", "audit-code-comments", "reflect", "recall", "maintain-open-pr"]) {
       expect(noted).toContain(name);
     }
   });
@@ -89,8 +89,8 @@ describe("Copilot preambles", () => {
     }
   });
 
-  test("poteto-mode's Platform Adaptation names the Copilot mapping", () => {
-    const text = readFileSync(join(skillsDir, "poteto-mode/SKILL.md"), "utf8");
+  test("pstack-begin's Platform Adaptation names the Copilot mapping", () => {
+    const text = readFileSync(join(skillsDir, "pstack-begin/SKILL.md"), "utf8");
     expect(text).toContain("On GitHub Copilot, read [`references/copilot-tools.md`](references/copilot-tools.md)");
   });
 });

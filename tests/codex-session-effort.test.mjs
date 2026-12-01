@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const cli = fileURLToPath(new URL("../plugins/pstack/skills/poteto-mode/scripts/codex-session-effort.mjs", import.meta.url));
+const cli = fileURLToPath(new URL("../plugins/pstack/skills/pstack-begin/scripts/codex-session-effort.mjs", import.meta.url));
 const made = [];
 afterEach(() => { for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true }); });
 const row = (type, payload) => JSON.stringify({ type, payload }) + "\n";

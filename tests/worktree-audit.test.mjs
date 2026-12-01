@@ -9,13 +9,13 @@ import zlib from "node:zlib";
 import { candidates } from "../plugins/pstack/skills/reflect/scripts/find-transcript.mjs";
 
 import { defaultSettings, PSTACK_STATE_DIR } from "../plugins/pstack/pi/config.ts";
-import { audit, classify, defaultTranscriptRoots, duSize, lastChats, pathSpellings, symlinkTargets } from "../plugins/pstack/skills/poteto-mode/scripts/worktree-audit.mjs";
+import { audit, classify, defaultTranscriptRoots, duSize, lastChats, pathSpellings, symlinkTargets } from "../plugins/pstack/skills/pstack-begin/scripts/worktree-audit.mjs";
 import { removeDuring } from "./remove-during.mjs";
 
 // Every runtime directory at its default under home, whatever this shell has set.
 const noEnv = { claudeConfigDir: "", codexHome: "", piAgentDir: "", copilotHome: "" };
 
-const script = join(import.meta.dir, "../plugins/pstack/skills/poteto-mode/scripts/worktree-audit.mjs");
+const script = join(import.meta.dir, "../plugins/pstack/skills/pstack-begin/scripts/worktree-audit.mjs");
 // node's ESM loader takes a file URL, not a drive-lettered path.
 const scriptUrl = pathToFileURL(script).href;
 const noNode = spawnSync("node", ["--version"]).status !== 0;
@@ -287,6 +287,7 @@ test("a status.showUntrackedFiles=no config does not hide untracked files from t
 
 test("an ignored file outside build and cache directories holds the worktree, ignored dependencies do not", () => {
   const fixture = createFixture();
+  mkdirSync(join(fixture.repo, ".git/info"), { recursive: true });
   writeFileSync(join(fixture.repo, ".git/info/exclude"), ".env\nnode_modules/\n");
   const secrets = addWorktree(fixture, "secrets");
   writeFileSync(join(secrets, ".env"), "TOKEN=only-here\n");
@@ -380,6 +381,7 @@ test("a diff.ignoreSubmodules=all config does not hide submodule work from the a
   };
   const ignored = checkout("sub-ignored");
   const moduleGitDir = git("-C", join(ignored, "sub"), "rev-parse", "--absolute-git-dir");
+  mkdirSync(join(moduleGitDir, "info"), { recursive: true });
   writeFileSync(join(moduleGitDir, "info/exclude"), ".env\nnode_modules/\n");
   writeFileSync(join(ignored, "sub/.env"), "only copy\n");
   mkdirSync(join(ignored, "sub/node_modules"));

@@ -43,6 +43,6 @@ test("DSH Model names are generated from configured roles and panels", () => {
   });
   expect(fixture).toContain("`dsh-fixture-worker`");
   expect(fixture).toContain("Diverse-model panels (`dsh-fixture-panel`)");
-  expect(fixture).not.toContain("`arena`");
+  expect(fixture).not.toContain("`compare-candidates`");
   expect(fixture).not.toContain("`architect`");
 });

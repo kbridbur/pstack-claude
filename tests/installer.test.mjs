@@ -263,7 +263,7 @@ describe("open-pstack CLI", () => {
     const r = s.open("--only", "skills");
     expect(r.code).toBe(0);
     const skills = readdirSync(join(s.staged, "skills"));
-    expect(skills).toContain("poteto-mode");
+    expect(skills).toContain("pstack-begin");
     for (const skill of skills) {
       expect(realpathSync(join(s.home, ".agents", "skills", skill))).toBe(
         realpathSync(join(s.staged, "skills", skill)),
@@ -282,7 +282,7 @@ describe("open-pstack CLI", () => {
     expect(readdirSync(join(s.home, ".agents", "skills")).sort()).toEqual(before);
     expect(readdirSync(join(s.xdg, "open-pstack")).sort()).toEqual(["pstack", "pstack-agy"]);
     expect(existsSync(join(`${s.staged}-agy`, "agents"))).toBe(false);
-    expect(existsSync(join(s.staged, "skills", "poteto-mode", "SKILL.md"))).toBe(true);
+    expect(existsSync(join(s.staged, "skills", "pstack-begin", "SKILL.md"))).toBe(true);
     expect(r.out).toMatch(/minimax\s+skipped/);
     expect(r.out).toMatch(/skills\s+skipped/);
   });
@@ -349,7 +349,7 @@ describe("open-pstack CLI", () => {
     symlinkSync(join(s.root, "missing-target"), s.staged);
     const r = s.open("--only", "skills");
     expect(r.code).toBe(0);
-    expect(existsSync(join(s.staged, "skills", "poteto-mode", "SKILL.md"))).toBe(true);
+    expect(existsSync(join(s.staged, "skills", "pstack-begin", "SKILL.md"))).toBe(true);
     expect(readdirSync(dirname(s.staged))).toEqual(["pstack"]);
   });
 
@@ -384,9 +384,9 @@ describe("open-pstack CLI", () => {
       encoding: "utf8",
     });
     expect(r.status).toBe(0);
-    expect(existsSync(join(s.staged, "skills", "poteto-mode", "SKILL.md"))).toBe(true);
-    expect(realpathSync(join(s.home, ".agents", "skills", "poteto-mode"))).toBe(
-      realpathSync(join(s.staged, "skills", "poteto-mode")),
+    expect(existsSync(join(s.staged, "skills", "pstack-begin", "SKILL.md"))).toBe(true);
+    expect(realpathSync(join(s.home, ".agents", "skills", "pstack-begin"))).toBe(
+      realpathSync(join(s.staged, "skills", "pstack-begin")),
     );
   });
 

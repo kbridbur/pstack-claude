@@ -88,30 +88,30 @@ describe("agy-tools.md Subagent policy", () => {
     expect(new Set([...mapping.matchAll(/TypeName:\s*"([^"]+)"/g)].map(([, name]) => name))).toEqual(
       new Set(["self", "research"]),
     );
-    expect(mapping).not.toMatch(/TypeName[^|\n]*"(?:pstack:)?(?:poteto-agent|comment-sicko|thermo-nuclear-[^"]+)"/);
+    expect(mapping).not.toMatch(/TypeName[^|\n]*"(?:pstack:)?(?:poteto-agent|comment-sicko|review-correctness-and-security-subagent|review-maintainability-subagent)"/);
   });
 
   test("maps each pstack subagent role to its portable skill or agent reference", () => {
     expect(policy).toContain("`pstack:poteto-agent`");
     expect(policy).toContain("`pstack:comment-sicko`");
-    expect(policy).toContain("`poteto-mode/references/agents/comment-sicko.md`");
-    expect(policy).toContain("`pstack:thermo-nuclear-review-subagent`");
-    expect(policy).toContain("`thermo-nuclear-review/SKILL.md`");
-    expect(policy).toContain("`pstack:thermo-nuclear-code-quality-review-subagent`");
-    expect(policy).toContain("`thermo-nuclear-code-quality-review/SKILL.md`");
+    expect(policy).toContain("`pstack-begin/references/agents/comment-sicko.md`");
+    expect(policy).toContain("`pstack:review-correctness-and-security-subagent`");
+    expect(policy).toContain("`review-correctness-and-security/SKILL.md`");
+    expect(policy).toContain("`pstack:review-maintainability-subagent`");
+    expect(policy).toContain("`review-maintainability/SKILL.md`");
   });
 
-  test("routes no-comments and thermos per-skill notes through built-in self and research", () => {
-    const noComments = noteRow("no-comments");
+  test("routes audit-code-comments and thermos per-skill notes through built-in self and research", () => {
+    const noComments = noteRow("audit-code-comments");
     expect(noComments).toContain('`TypeName: "self"`');
-    expect(noComments).toContain("`poteto-mode/references/agents/comment-sicko.md`");
+    expect(noComments).toContain("`pstack-begin/references/agents/comment-sicko.md`");
     expect(noComments).not.toContain('"comment-sicko"');
 
-    const thermos = noteRow("thermos");
+    const thermos = noteRow("comprehensive-branch-review");
     expect(thermos).toContain('`TypeName: "research"`');
-    expect(thermos).toContain("`thermo-nuclear-review/SKILL.md`");
-    expect(thermos).toContain("`thermo-nuclear-code-quality-review/SKILL.md`");
-    expect(thermos).not.toContain('"thermo-nuclear-review-subagent"');
-    expect(thermos).not.toContain('"thermo-nuclear-code-quality-review-subagent"');
+    expect(thermos).toContain("`review-correctness-and-security/SKILL.md`");
+    expect(thermos).toContain("`review-maintainability/SKILL.md`");
+    expect(thermos).not.toContain('"review-correctness-and-security-subagent"');
+    expect(thermos).not.toContain('"review-maintainability-subagent"');
   });
 });

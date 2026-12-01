@@ -41,13 +41,13 @@ def run(label,args,timeout=25):
 
 assert run('install', ['plugin', 'install', str(plugin), '--trust']) == 0
 assert run('enable', ['plugin', 'enable', 'pstack']) == 0
-assert run('enabled', ['-p', '/poteto-mode', '-m', 'probe', '--output-format', 'json']) == 0
+assert run('enabled', ['-p', '/pstack-begin', '-m', 'probe', '--output-format', 'json']) == 0
 first = json.dumps(requests)
 assert 'On every task, read pstack' in first
 assert 'references/grok.md' in first
 requests.clear()
 assert run('disable', ['plugin', 'disable', 'pstack']) == 0
-assert run('disabled', ['-p', '/poteto-mode', '-m', 'probe', '--output-format', 'json']) == 0
+assert run('disabled', ['-p', '/pstack-begin', '-m', 'probe', '--output-format', 'json']) == 0
 second = json.dumps(requests)
 assert 'On every task, read pstack' not in second
 assert 'references/grok.md' not in second

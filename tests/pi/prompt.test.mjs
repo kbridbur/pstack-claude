@@ -9,7 +9,7 @@ import { pluginRoot, useWorld } from "./harness.mjs";
 const mandate = readFileSync(join(pluginRoot, "hooks/session-start-context.md"), "utf8");
 // Every pstack:<name> in the mandate is a skill, which Pi lists by its bare name.
 const piMandate = mandate.replaceAll("pstack:", "");
-const piTools = join(pluginRoot, "skills/poteto-mode/references/pi-tools.md");
+const piTools = join(pluginRoot, "skills/pstack-begin/references/pi-tools.md");
 const always = {
   "pstack-parallel-calls":
     "If you intend to call multiple tools and there are no dependencies between the calls, make all of the independent calls in the same response, otherwise you MUST wait for previous calls to finish first to determine the dependent values.",
@@ -62,7 +62,7 @@ describe("before_agent_start", () => {
     const { pi, ctx } = setup();
     const section = (await sectionsAfterStart(pi, ctx))["pstack-session-start"];
     const skills = [...mandate.matchAll(/pstack:([a-z0-9-]+)/g)].map(([, name]) => name);
-    expect(skills).toEqual(["poteto-mode", "tdd", "architect", "how", "why", "arena", "interrogate"]);
+    expect(skills).toEqual(["pstack-begin", "tdd", "architect", "how", "why", "compare-candidates", "interrogate"]);
     expect(section).not.toContain("pstack:");
     for (const name of skills) {
       expect(section).toContain(`\`${name}\``);

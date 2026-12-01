@@ -3,11 +3,11 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkPlaybooks } from "../plugins/pstack/skills/poteto-mode/scripts/check-playbooks.mjs";
+import { checkPlaybooks } from "../plugins/pstack/skills/pstack-begin/scripts/check-playbooks.mjs";
 
 setDefaultTimeout(30_000);
 
-const script = join(import.meta.dir, "../plugins/pstack/skills/poteto-mode/scripts/check-playbooks.mjs");
+const script = join(import.meta.dir, "../plugins/pstack/skills/pstack-begin/scripts/check-playbooks.mjs");
 
 function writePlaybooks(dir, playbooks) {
   mkdirSync(join(dir, ".agents/playbooks"), { recursive: true });
@@ -169,10 +169,10 @@ describe("project playbooks", () => {
 
   // An upstream sync that adds one numbered list to either playbook turns every other line unanchorable.
   test("every prose line of the bundled playbooks without numbered steps anchors a change", () => {
-    const bundled = join(import.meta.dir, "../plugins/pstack/skills/poteto-mode/playbooks");
+    const bundled = join(import.meta.dir, "../plugins/pstack/skills/pstack-begin/playbooks");
     const root = mkdtempSync(join(tmpdir(), "pstack-check-playbooks-"));
     try {
-      for (const stem of ["opening-a-pr", "babysit"]) {
+      for (const stem of ["opening-a-pr", "maintain-open-pr"]) {
         const changes = readFileSync(join(bundled, `${stem}.md`), "utf8")
           .split("\n")
           .filter((line) => line.trim() && !line.startsWith("#") && !line.includes('"'))

@@ -23,6 +23,8 @@ import {
   changedLines,
   classify,
   denylistHits,
+  localSkillPath,
+  localSkillText,
   mergeFile,
   parseForks,
   parseUpstream,
@@ -79,6 +81,20 @@ function underUmask(mask, body) {
   }
 }
 
+test("sync keeps renamed skill paths and command references", () => {
+  const oldDir = tree({ "skills/poteto-mode/SKILL.md": "name: poteto-mode\nUse /poteto-mode.\n" });
+  const newDir = tree({ "skills/poteto-mode/SKILL.md": "name: poteto-mode\nUse /poteto-mode.\n" });
+  const localDir = tree({ "skills/pstack-begin/SKILL.md": "name: pstack-begin\nUse /pstack-begin.\n" });
+  const report = sync({ oldDir, newDir, localDir, localPath: localSkillPath, forks: new Map(), atPin: true, dryRun: true });
+
+  expect(report.written).toEqual([]);
+  expect(report.portOnly).toEqual([]);
+  expect(report.undeclared).toEqual([]);
+  expect(report.unchanged).toBe(1);
+  expect(localSkillPath("skills/poteto-mode/playbooks/babysit.md")).toBe("skills/pstack-begin/playbooks/maintain-open-pr.md");
+  expect(localSkillText("/arena and the `arena runners` role")).toBe("/compare-candidates and the `arena runners` role");
+});
+
 describe("applySubstitutions", () => {
   test("rewrites Cursor primitives and counts per rule", () => {
     const { text, counts } = applySubstitutions(
@@ -124,11 +140,12 @@ describe("applySubstitutions", () => {
     );
   });
 
-  test("a playbook model default points at poteto-mode's Models section, whatever the slug", () => {
+  test("a playbook model default points at pstack-begin's Models section, whatever the slug", () => {
     const line = (slug) => `your configured hillclimb model (default \`${slug}\`)`;
     for (const slug of ["grok-4.7-xhigh-fast", "claude-fable-5-1-thinking-max", "gpt-6-sol-max"]) {
-      expect(applySubstitutions(line(slug), RULES.substitutions, "skills/poteto-mode/playbooks/hillclimb.md").text).toBe(
-        "your configured hillclimb model (default in poteto-mode's Models section)",
+      const upstreamText = applySubstitutions(line(slug), RULES.substitutions, "skills/poteto-mode/playbooks/hillclimb.md").text;
+      expect(localSkillText(upstreamText)).toBe(
+        "your configured hillclimb model (default in pstack-begin's Models section)",
       );
     }
     expect(applySubstitutions("(default `true`)", RULES.substitutions, "skills/reflect/SKILL.md").text).toBe(
@@ -143,7 +160,7 @@ describe("applySubstitutions", () => {
   });
 
   test("no rule rewrites another rule's output", () => {
-    for (const rel of ["skills/x/SKILL.md", "skills/poteto-mode/playbooks/x.md"]) {
+    for (const rel of ["skills/x/SKILL.md", "skills/pstack-begin/playbooks/x.md"]) {
       for (const rule of RULES.substitutions) {
         expect(applySubstitutions(rule.replacement, RULES.substitutions, rel).text).toBe(rule.replacement);
       }
@@ -164,7 +181,7 @@ describe("applySubstitutions", () => {
       "Once all explorers have returned, spawn one `Agent` subagent to synthesize their findings into one explanation:",
     ],
     [
-      "skills/arena/SKILL.md",
+      "skills/compare-candidates/SKILL.md",
       "Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen.",
       "Families go by model name, such as Opus, Fable, or Sonnet.",
     ],
@@ -189,44 +206,44 @@ describe("applySubstitutions", () => {
       "Read this run's transcript under Claude Code's per-project transcripts directory at `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<encoded-cwd>/`, which `node <plugin>/skills/reflect/scripts/claude-project-dir.mjs` prints. Don't glob across `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/`.",
     ],
     [
-      "skills/poteto-mode/playbooks/eval.md",
+      "skills/pstack-begin/playbooks/eval.md",
       "Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path).",
       "Read each candidate's local transcript under Claude Code's per-project transcripts directory at `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<encoded-cwd>/`, which `node <plugin>/skills/reflect/scripts/claude-project-dir.mjs` prints.",
     ],
     [
-      "skills/poteto-mode/playbooks/multi-phase-plan.md",
+      "skills/pstack-begin/playbooks/multi-phase-plan.md",
       'Explore in subagents with `subagent_type: "poteto-agent"` and an explicit model.',
       'Explore in subagents with `subagent_type: "pstack:poteto-agent"` and an explicit model.',
     ],
     [
-      "skills/automate-me/SKILL.md",
+      "skills/capture-workflow-preferences/SKILL.md",
       "an inline mining pass, Cursor's built-in `create-skill` (authoring), and the **unslop** skill. Use Cursor's built-in `create-skill` skill to author the skill. Follow `create-skill`'s YAML rules.",
       "an inline mining pass, the **plugin-dev:skill-development** skill (authoring), and the **unslop** skill. Use the **plugin-dev:skill-development** skill to author the skill. Follow `plugin-dev:skill-development`'s YAML rules.",
     ],
     [
-      "skills/poteto-mode/playbooks/authoring-a-skill.md",
+      "skills/pstack-begin/playbooks/authoring-a-skill.md",
       "1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).",
       "1. Use the **plugin-dev:skill-development** skill (Claude Code's authoring guidance for SKILL.md files).",
     ],
     [
-      "skills/poteto-mode/playbooks/autonomous-run.md",
+      "skills/pstack-begin/playbooks/autonomous-run.md",
       "Pick the wake mechanism using Cursor's `/loop` command (a built-in, not a pstack skill).",
       "Pick the wake mechanism using Claude Code's `loop` skill (a built-in, not a pstack skill).",
     ],
     [
       "skills/poteto-mode/playbooks/babysit.md",
       "This playbook replaces Cursor's built-in babysit skill for these requests.",
-      "This playbook replaces the bundled **babysit** skill for these requests.",
+      "This playbook replaces the bundled **maintain-open-pr** skill for these requests.",
     ],
     [
       "agents/poteto-agent.md",
-      "search `~/.cursor/plugins/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`.",
-      "search `${CLAUDE_CODE_PLUGIN_CACHE_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins}/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.claude-plugin/plugin.json` has the highest `version`.",
+      "search `~/.cursor/plugins/` for a file whose path ends in `skills/pstack-begin/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`.",
+      "search `${CLAUDE_CODE_PLUGIN_CACHE_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins}/` for a file whose path ends in `skills/pstack-begin/SKILL.md`. If more than one file matches, use the copy whose `.claude-plugin/plugin.json` has the highest `version`.",
     ],
   ])("%s: an upstream sentence takes the port's one form", (rel, upstream, port) => {
     const { text } = applySubstitutions(upstream, RULES.substitutions, rel);
-    expect(text).toBe(port);
-    expect(denylistHits(rel, text, RULES.denylist)).toEqual([]);
+    expect(localSkillText(text)).toBe(port);
+    expect(denylistHits(rel, localSkillText(text), RULES.denylist)).toEqual([]);
   });
 });
 
@@ -454,7 +471,7 @@ describe("denylistHits", () => {
   test("UI repair advice points to the canonical driver policy", () => {
     const hits = denylistHits("playbook.md", "Drive with control-ui.", RULES.denylist);
     expect(hits).toHaveLength(1);
-    expect(hits[0]).toContain("poteto-mode/SKILL.md");
+    expect(hits[0]).toContain("pstack-begin/SKILL.md");
     expect(hits[0]).not.toContain("`verify` built-in");
   });
 

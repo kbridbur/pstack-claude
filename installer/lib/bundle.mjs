@@ -1,4 +1,4 @@
-import { cpSync, existsSync, lstatSync, mkdirSync, renameSync, rmSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, renameSync, rmSync, unlinkSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,5 +50,6 @@ export function stagePlugin(source, dest, { exclude = [] } = {}) {
   } finally {
     rmSync(fresh, { recursive: true, force: true });
   }
-  rmSync(old, { recursive: true, force: true });
+  if (entryExists(old) && lstatSync(old).isSymbolicLink()) unlinkSync(old);
+  else rmSync(old, { recursive: true, force: true });
 }

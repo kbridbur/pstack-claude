@@ -25,7 +25,7 @@ test("an autocrlf checkout keeps generator inputs current and binary assets inta
     for (const file of git("ls-files", "-z").stdout.split("\0").filter(Boolean)) rmSync(join(root, file));
     git("checkout-index", "--all", "--force");
 
-    expect(readFileSync(join(root, "plugins/pstack/skills/poteto-mode/SKILL.md"), "utf8").includes("\r\n")).toBe(false);
+    expect(readFileSync(join(root, "plugins/pstack/skills/pstack-begin/SKILL.md"), "utf8").includes("\r\n")).toBe(false);
     expect(readFileSync(join(root, "plugins/pstack/hooks/session-start.sh"), "utf8").includes("\r\n")).toBe(false);
     expect(readFileSync(join(root, "binary.dat"))).toEqual(binary);
     expect(changes(root, plan(root))).toEqual([]);

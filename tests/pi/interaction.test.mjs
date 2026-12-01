@@ -218,7 +218,7 @@ describe("schedule_wakeup", () => {
   test("nothing the agent schedules lands as a user message", async () => {
     const { pi, ctx } = setup({ ctx: { idle: true } });
     const ui = scriptedUi([]);
-    for (const prompt of ["check CI", "/skill:babysit 42", "/loop watch PR 42", "/loop 1m tick"]) {
+    for (const prompt of ["check CI", "/skill:maintain-open-pr 42", "/loop watch PR 42", "/loop 1m tick"]) {
       await wake(pi, { ...ctx, ui }, { delaySeconds: 60, prompt });
       jest.advanceTimersByTime(60_000);
     }
@@ -227,7 +227,7 @@ describe("schedule_wakeup", () => {
     // The fixed loop sends "tick" when its wakeup fires, then once a minute for three minutes.
     expect(woken(pi)).toEqual([
       "check CI",
-      "/skill:babysit 42",
+      "/skill:maintain-open-pr 42",
       expect.stringContaining("watch PR 42\n\n[/loop, self-paced] "),
       "tick",
       "tick",
@@ -240,11 +240,11 @@ describe("schedule_wakeup", () => {
   test("an agent-scheduled skill or prompt template arrives expanded, as one custom message and no user message", async () => {
     const { pi, ctx, w } = setup({ ctx: { idle: true } });
     const dir = mkdtempSync(join(w.cwd, "slash-"));
-    writeFileSync(join(dir, "SKILL.md"), "---\nname: babysit\ndescription: watch a PR\n---\nSKILL-BODY-MARKER watch the PR\n");
+    writeFileSync(join(dir, "SKILL.md"), "---\nname: maintain-open-pr\ndescription: watch a PR\n---\nSKILL-BODY-MARKER watch the PR\n");
     writeFileSync(join(dir, "tpl.md"), "---\ndescription: t\n---\nTEMPLATE-MARKER first=$1 rest=${@:2} all=$ARGUMENTS\n");
     writeFileSync(join(dir, "other.md"), "OTHER-BODY-MARKER");
     pi.slashCommands.push(
-      { name: "skill:babysit", source: "skill", sourceInfo: { path: join(dir, "SKILL.md"), baseDir: dir } },
+      { name: "skill:maintain-open-pr", source: "skill", sourceInfo: { path: join(dir, "SKILL.md"), baseDir: dir } },
       { name: "review", source: "prompt", sourceInfo: { path: join(dir, "tpl.md") } },
       { name: "loop", source: "prompt", sourceInfo: { path: join(dir, "other.md") } },
       { name: "skill:gone", source: "skill", sourceInfo: { path: join(dir, "missing.md"), baseDir: dir } },
@@ -252,14 +252,14 @@ describe("schedule_wakeup", () => {
     pi.commands.set("clash", {});
     pi.slashCommands.push({ name: "clash", source: "prompt", sourceInfo: { path: join(dir, "other.md") } });
     const ui = scriptedUi([]);
-    for (const prompt of ["/skill:babysit PR 42", "/review a 'b c' d", '/review --title="fix bug" 42', "/clash x", "/skill:gone", "/skill:unknown y", "/nothing"]) {
+    for (const prompt of ["/skill:maintain-open-pr PR 42", "/review a 'b c' d", '/review --title="fix bug" 42', "/clash x", "/skill:gone", "/skill:unknown y", "/nothing"]) {
       await wake(pi, { ...ctx, ui }, { delaySeconds: 60, prompt });
       jest.advanceTimersByTime(60_000);
     }
     expect(pi.userMessages).toEqual([]);
     expect(pi.messages.every((m) => m.message.customType === "pstack-wakeup" && m.options.triggerTurn)).toBe(true);
     const [skill, template, quoted, ...plain] = woken(pi);
-    expect(skill).toBe(`<skill name="babysit" location="${join(dir, "SKILL.md")}">\nReferences are relative to ${dir}.\n\nSKILL-BODY-MARKER watch the PR\n</skill>\n\nPR 42`);
+    expect(skill).toBe(`<skill name="maintain-open-pr" location="${join(dir, "SKILL.md")}">\nReferences are relative to ${dir}.\n\nSKILL-BODY-MARKER watch the PR\n</skill>\n\nPR 42`);
     expect(template).toBe("TEMPLATE-MARKER first=a rest=b c d all=a b c d");
     // As pi's parser: a quote inside a word is text, so the space after it still splits.
     expect(quoted).toBe('TEMPLATE-MARKER first=--title="fix rest=bug" 42 all=--title="fix bug" 42');
@@ -273,8 +273,8 @@ describe("schedule_wakeup", () => {
   test("a loop the agent re-arms with a skill sends it expanded on every tick", async () => {
     const { pi, ctx, w } = setup({ ctx: { idle: true } });
     writeFileSync(join(w.cwd, "SKILL.md"), "SKILL-BODY-MARKER");
-    pi.slashCommands.push({ name: "skill:babysit", source: "skill", sourceInfo: { path: join(w.cwd, "SKILL.md"), baseDir: w.cwd } });
-    await wake(pi, { ...ctx, ui: scriptedUi([]) }, { delaySeconds: 60, prompt: "/loop 1m /skill:babysit" });
+    pi.slashCommands.push({ name: "skill:maintain-open-pr", source: "skill", sourceInfo: { path: join(w.cwd, "SKILL.md"), baseDir: w.cwd } });
+    await wake(pi, { ...ctx, ui: scriptedUi([]) }, { delaySeconds: 60, prompt: "/loop 1m /skill:maintain-open-pr" });
     jest.advanceTimersByTime(3 * 60_000);
     expect(pi.userMessages).toEqual([]);
     expect(woken(pi)).toHaveLength(3);
@@ -530,7 +530,7 @@ describe("/loop", () => {
 
   for (const [what, started, prompt, sent] of [
     ["a live loop's re-arm in other words than its prompt", "watch  PR 42", "/loop Watch PR 42.", "Watch PR 42."],
-    ["a /loop prompt with no loop started", null, "/loop babysit PR 42", "babysit PR 42"],
+    ["a /loop prompt with no loop started", null, "/loop maintain-open-pr PR 42", "maintain-open-pr PR 42"],
   ]) {
     test(`with no /loop command during the run, a wakeup is scheduled whatever its prompt says: ${what}`, async () => {
       const { pi, ctx, run } = loop();
@@ -610,7 +610,7 @@ describe("/loop", () => {
 
   for (const [what, ctxOpts, args, sent] of [
     ["on credentials only pi's live check finds", { auth: "live-check-only" }, "1m tick", "tick"],
-    ["a slash prompt that names no extension command, such as a skill", {}, "1m /skill:babysit 42", "/skill:babysit 42"],
+    ["a slash prompt that names no extension command, such as a skill", {}, "1m /skill:maintain-open-pr 42", "/skill:maintain-open-pr 42"],
   ]) {
     test(`in print mode /loop still runs ${what}`, async () => {
       const { pi, ctx, run } = loop({ mode: "print", ...ctxOpts });

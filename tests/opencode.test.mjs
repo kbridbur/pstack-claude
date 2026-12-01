@@ -68,8 +68,8 @@ test("routes only while every registered pstack skill belongs to the plugin", as
   process.env.XDG_CONFIG_HOME = dir;
   try {
     const { skills, context } = await setup();
-    const skill = skills.get("pstack-poteto-mode");
-    expect(skill.content).toContain("# Poteto mode");
+    const skill = skills.get("pstack-pstack-begin");
+    expect(skill.content).toContain("# Pstack begin");
     expect(readFileSync(skill.path, "utf8")).toContain(skill.content);
     expect(skills.size).toBeGreaterThan(60);
     const root = { sessionID: "root", system: [] };
@@ -79,7 +79,7 @@ test("routes only while every registered pstack skill belongs to the plugin", as
     const child = { sessionID: "child", system: [] };
     await context(child);
     expect(child.system).toEqual([]);
-    for (const id of ["pstack-poteto-mode", "pstack-how"]) {
+    for (const id of ["pstack-pstack-begin", "pstack-how"]) {
       const original = skills.get(id);
       skills.set(id, { id, path: "/user/skill/SKILL.md", content: "user skill" });
       const collision = { sessionID: "root", system: [] };
@@ -90,7 +90,7 @@ test("routes only while every registered pstack skill belongs to the plugin", as
       skills.set(id, original);
       const restored = { sessionID: "root", system: [] };
       await context(restored);
-      expect(restored.system[0].text).toContain("pstack-poteto-mode");
+      expect(restored.system[0].text).toContain("pstack-pstack-begin");
     }
     mkdirSync(join(dir, "opencode"));
     writeFileSync(join(dir, "opencode", "pstack-models.md"), "session hook: off\r\n");
@@ -105,10 +105,10 @@ test("routes only while every registered pstack skill belongs to the plugin", as
 });
 
 test("preserves a preexisting conflicting skill and suppresses routing", async () => {
-  const { skills, context } = await setup(new Map([["pstack-poteto-mode", { id: "pstack-poteto-mode", path: "/user/SKILL.md", content: "user skill" }]]));
+  const { skills, context } = await setup(new Map([["pstack-pstack-begin", { id: "pstack-pstack-begin", path: "/user/SKILL.md", content: "user skill" }]]));
   const root = { sessionID: "root", system: [] };
   await context(root);
-  expect(skills.get("pstack-poteto-mode").content).toBe("user skill");
+  expect(skills.get("pstack-pstack-begin").content).toBe("user skill");
   expect(root.system).toEqual([]);
 });
 

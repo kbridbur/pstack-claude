@@ -1,4 +1,4 @@
-# Prints the Muse SessionStart output as plain text: the poteto-mode
+# Prints the Muse SessionStart output as plain text: the pstack-begin
 # mandate, then the saved model choices when the sheet has any. Run after
 # setup-pstack's sheet.awk, with the sheet as input, -v found=<1 when the
 # sheet exists>, and PSTACK_HOOKS=<this directory> in the environment.
