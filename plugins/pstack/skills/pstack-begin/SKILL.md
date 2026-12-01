@@ -88,7 +88,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-On Codex or Claude Code, if `HERDR_ENV=1`, use [Herdr workers](references/herdr-workers.md) for pstack dispatch, wait, follow-up, and stop. Use the native agent tools below outside Herdr.
+On Codex or Claude Code, follow the [Herdr worker procedure](references/herdr-workers.md) for dispatch, wait, follow-up, and stop. When `HC_TERMINAL_ID` is set, use `hc`. Otherwise, use `herdr` when `HERDR_ENV=1` and native agent tools outside both contexts.
 
 **Use `subagent_type: "pstack:poteto-agent"` for any subagent you spawn directly inside a playbook step.** Plugin agents register under the plugin namespace. The bare name `poteto-agent` errors. The chat that receives `/pstack-begin` runs the playbook itself. Routed workflow skills (`interrogate`, `run-parallel-tasks`) set their own `subagent_type`. Respect it.
 

@@ -94,7 +94,7 @@ Skills-only installs and other runtimes do not include these integrations. Reque
 
 ### Herdr workers
 
-Start Codex or Claude Code in a Herdr pane and run a delegating pstack workflow such as `run-parallel-tasks`. pstack opens a visible pane for each worker and keeps focus in your pane. Workers default to the runtime you started. Name Codex or Claude Code in your request to assign a worker to the other runtime. Both CLIs must be installed and signed in to use both kinds of worker. Outside Herdr, pstack uses native agent tools. [Herdr worker commands and smoke check](../plugins/pstack/skills/pstack-begin/references/herdr-workers.md)
+Start Codex or Claude Code in Herdr and run a delegating pstack workflow such as `run-parallel-tasks`. In Herdr desktop, `HC_TERMINAL_ID` selects `hc`, which opens a visible terminal for each worker, including test runners. In the older Herdr multiplexer, `HERDR_ENV=1` selects `herdr` when `HC_TERMINAL_ID` is absent. Outside both contexts, pstack uses native agent tools. Workers default to the runtime you started. To use the other runtime, name it in your request and make sure its CLI is installed and signed in. [Herdr worker commands and smoke check](../plugins/pstack/skills/pstack-begin/references/herdr-workers.md)
 
 ### Shared skills installation
 

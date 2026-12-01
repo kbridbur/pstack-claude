@@ -209,6 +209,26 @@ const rules = [
     phrase: "the revision tested, each exact command and its exit status, the relevant output",
   },
   {
+    source: "Herdr desktop takes precedence over the older multiplexer",
+    file: "pstack-begin/SKILL.md",
+    phrase: 'When `HC_TERMINAL_ID` is set, use `hc`. Otherwise, use `herdr` when `HERDR_ENV=1` and native agent tools outside both contexts.',
+  },
+  {
+    source: "Codex recognizes both Herdr environments",
+    file: "pstack-begin/references/codex-tools.md",
+    phrase: 'when `HC_TERMINAL_ID` is set or `HERDR_ENV=1`',
+  },
+  {
+    source: "desktop Codex runs inside the visible worker terminal",
+    file: "pstack-begin/references/herdr-workers.md",
+    phrase: 'codex --no-daemon --model "$model"',
+  },
+  {
+    source: "desktop workers report to their parent terminal",
+    file: "pstack-begin/references/herdr-workers.md",
+    phrase: 'report with `hc send <parent-terminal-id>` when done or blocked',
+  },
+  {
     source: "backnotprop/pstack#14 an outside rule nobody can check is held, not deleted",
     file: "pstack-begin/references/agents/comment-sicko.md",
     phrase: "the comment stays put as a `HOLD`, the one case where doubt is not meat",
