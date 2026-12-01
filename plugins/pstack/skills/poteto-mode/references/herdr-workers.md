@@ -10,7 +10,7 @@ If the test fails, use the parent runtime's native agent tools. If it passes, re
 
 ## Start a worker
 
-1. Choose a unique live name that starts with a lowercase letter. Use lowercase letters, digits, hyphens, or underscores, up to 32 characters. Default to the parent's runtime kind, `codex` or `claude`. Use the other kind when the operator asks for it.
+1. Choose a unique live name that starts with a lowercase letter. Use lowercase letters, digits, hyphens, or underscores, up to 32 characters. Default to the parent's runtime kind, `codex` or `claude`. This chooses the coding agent, not its model. Use the other kind when the operator asks for it.
 2. Set `worker_dir` to the reader's checkout. For a writer, create a separate checkout from the intended base with `git worktree add -b "$branch" "$worker_dir" "$base_sha"` and verify its `HEAD`. Give each non-Git writer a separate output directory. If a review needs a pinned snapshot, use the checkout the workflow prepared.
 3. Inspect the caller's layout with `herdr pane layout --current`. Set `direction` to `right` for a wide pane or `down` for a narrow or tall pane. Take `pane_id` from `.result.pane.pane_id` in the split response.
 
@@ -18,7 +18,11 @@ If the test fails, use the parent runtime's native agent tools. If it passes, re
    herdr pane split --current --direction "$direction" --cwd "$worker_dir" --no-focus
    ```
 
-4. Resolve the workflow's role model and effort for the worker runtime. Launch once with the matching command. Omit native options that do not apply. For `auto`, `inherit-parent`, or `session`, pass the parent's effective value when the workflow calls for it and the worker CLI supports it. Omitted values use the new session's defaults. If a required value is unavailable, report it and follow the workflow's fallback. Count only verified model differences in a diverse panel.
+4. Resolve the workflow's role and panel seat before launching. Apply its `pstack-models.md` override, skill default, model-family rule, and effort adjustment for the worker's runtime. On Codex, use the Codex model mapping rather than a Claude model alias. An arena runner, cross-judge, or reviewer keeps its assigned seat; the parent runtime never replaces that choice.
+
+   A new Herdr worker is a fresh CLI session. For `auto` or `inherit-parent`, resolve the parent's effective model and pass it explicitly. For `session` effort, resolve the parent's current effort and pass it explicitly. Leaving either flag out would select the new session's default, which can differ from the parent. If the effective value is unavailable, get a concrete value before launch. Use the Codex session-effort helper from [the Codex mapping](codex-tools.md) when applicable.
+
+   When the operator chooses a different runtime, resolve the same role against [that runtime's sheet](../../setup-pstack/references/runtimes.md) and model catalog. Do not pass a Codex model ID to Claude Code or a Claude model alias to Codex. If the target runtime has no valid model for the role, get an explicit target model before launch. Preserve panel diversity and report any seat whose intended model family cannot be used. Launch once with the matching command, omitting only options that the workflow leaves unspecified.
 
    ```sh
    herdr agent start "$name" --kind codex --pane "$pane_id" -- \
