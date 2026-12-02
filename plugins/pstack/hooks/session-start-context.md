@@ -9,6 +9,8 @@ Invoke the `pstack:pstack-begin` skill and follow its instructions when a task m
 
 It routes to the right pstack skill from there. For smaller tasks, such as a contained change to one file with an obvious test, a question, or a one-line edit, work directly and verify on the real artifact.
 
+When a pstack skill delegates work in Herdr, check `HC_TERMINAL_ID` and `HERDR_ENV` before choosing a dispatch tool. Use `hc` when `HC_TERMINAL_ID` is set, or `herdr` when `HERDR_ENV=1`. Use native subagent tools only outside Herdr.
+
 When the intent is already specific, enter that skill directly: `pstack:tdd`, `pstack:architect`, `pstack:how`, `pstack:why`, `pstack:compare-candidates`, `pstack:interrogate`.
 
 User instructions (CLAUDE.md, AGENTS.md, direct requests) take precedence. Other session-start mandates, such as superpowers, still apply. Their skill checks run as before, and when a task meets the criteria above they route implementation through pstack-begin.

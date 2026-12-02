@@ -216,7 +216,7 @@ const rules = [
   {
     source: "Codex recognizes both Herdr environments",
     file: "pstack-begin/references/codex-tools.md",
-    phrase: 'when `HC_TERMINAL_ID` is set or `HERDR_ENV=1`',
+    phrase: "Before any pstack agent dispatch, check `HC_TERMINAL_ID` and `HERDR_ENV`.",
   },
   {
     source: "desktop Codex runs inside the visible worker terminal",

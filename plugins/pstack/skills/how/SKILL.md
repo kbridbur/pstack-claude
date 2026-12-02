@@ -13,7 +13,7 @@ On Muse, read the [platform mapping](../pstack-begin/references/muse-tools.md), 
 
 On Antigravity, read the [platform mapping](../pstack-begin/references/agy-tools.md), including its per-skill notes, before following this skill.
 
-On Claude Code in Herdr, follow [Herdr workers](../pstack-begin/references/herdr-workers.md) for agent dispatch.
+On Codex or Claude Code in Herdr, follow [Herdr workers](../pstack-begin/references/herdr-workers.md) for agent dispatch. Check `HC_TERMINAL_ID` and `HERDR_ENV` before starting the explorer.
 
 Explore the codebase to answer "how does X work?" questions.
 
